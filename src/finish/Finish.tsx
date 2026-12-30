@@ -29,7 +29,6 @@ export function Finish({ progress }: { progress: Progress }) {
         <p className="mt-3 text-lg leading-snug lg:text-2xl">
           {all ? 'Todos os cabos acesos: arquivos, circuitos, robôs, código e páginas.' : `Quer acender ${done ? 'mais ' : ''}um cabo? Toque em qualquer desafio apagado.`}
         </p>
-        <p className="mt-3 text-lg leading-snug font-bold text-wire lg:text-2xl">Gostou? No 9º ano você pode entrar no cas@viva.</p>
         <a href="#/" className="btn mt-5 max-sm:w-full">Voltar aos desafios</a>
       </section>
       <div className="relative shrink-0" style={{ width: L.width, height: end + 62 }}>
