@@ -27,7 +27,7 @@ export function Finish({ progress }: { progress: Progress }) {
           {all ? 'Você fez os 25 desafios!' : done === 0 ? 'Nenhum desafio feito ainda.' : `Você fez ${done} de ${ids.length} desafios.`}
         </h1>
         <p className="mt-3 text-lg leading-snug lg:text-2xl">
-          {all ? 'Todos os cabos acesos: arquivos, circuitos, robôs, código e páginas.' : 'Quer acender mais um cabo? Toque em qualquer desafio apagado.'}
+          {all ? 'Todos os cabos acesos: arquivos, circuitos, robôs, código e páginas.' : `Quer acender ${done ? 'mais ' : ''}um cabo? Toque em qualquer desafio apagado.`}
         </p>
         <p className="mt-3 text-lg leading-snug font-bold text-wire lg:text-2xl">Gostou? No 9º ano você pode entrar no cas@viva.</p>
         <a href="#/" className="btn mt-5 max-sm:w-full">Voltar aos desafios</a>

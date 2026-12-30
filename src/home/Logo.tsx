@@ -3,6 +3,17 @@ import logo from '../assets/logo.png'
 
 const HOLD = 3000
 
+/** The monitor opens under the finger, so lifting it must not press the button that is now there. */
+function ignoreRelease() {
+  const ignore = (e: MouseEvent) => {
+    if (e.detail === 0) return // from the keyboard
+    e.preventDefault()
+    e.stopPropagation()
+  }
+  addEventListener('click', ignore, { capture: true, once: true })
+  addEventListener('pointerdown', () => removeEventListener('click', ignore, true), { capture: true, once: true })
+}
+
 /** Holding the logo opens the monitor screen, away from the students' eyes. */
 export function Logo() {
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -17,7 +28,10 @@ export function Logo() {
       style={{ WebkitTouchCallout: 'none' }}
       onPointerDown={() => {
         release()
-        timer.current = setTimeout(() => (location.hash = '#/monitor'), HOLD)
+        timer.current = setTimeout(() => {
+          ignoreRelease()
+          location.hash = '#/monitor'
+        }, HOLD)
       }}
       onPointerUp={release}
       onPointerLeave={release}
