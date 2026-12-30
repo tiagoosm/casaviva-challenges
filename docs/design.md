@@ -104,12 +104,16 @@ Sound starts only after a tap and has a mute control.
 
 The card title is the only free typing in the project. It is limited to 40 characters, rendered as text, and never saved.
 
+## Final screen
+
+*Dropped:* a score, a trophy, confetti. *Used:* the five category cables side by side, with a light for each finished challenge. A finished category sends its colour down a ribbon that plugs into the logo. Unlit stops still open their challenge.
+
 ## Rules shared by every challenge
 
 - Hint after 2 errors, "Pular" after 3.
 - There are no points. Progress is the number of finished challenges per category. A skipped challenge does not count and can be replayed.
 - The 55-minute clock starts when the first challenge opens, survives a reload, and stays at 00:00 without blocking anything.
-- Monitor mode (delivery 3) opens by holding the cas@viva name for 3 seconds. It is discreet, not secure: a static file cannot keep a secret.
+- Monitor mode opens by holding the logo for 3 seconds, or at `#/monitor`. It is discreet, not secure: a static file cannot keep a secret.
 
 ## Known constraints
 

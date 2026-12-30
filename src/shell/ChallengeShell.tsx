@@ -6,10 +6,10 @@ import { useScreenTitle } from './useScreenTitle'
 const HINT_AFTER = 2
 const SKIP_AFTER = 3
 
-type Props = { challenge: Challenge; back: string; clock: ReactNode; onFinish(): void; onSkip(): void }
+type Props = { challenge: Challenge; back: string; next: string; clock: ReactNode; onFinish(): void; onSkip(): void }
 type Message = { text: string; wrong: boolean; count: number }
 
-export function ChallengeShell({ challenge, back, clock, onFinish, onSkip }: Props) {
+export function ChallengeShell({ challenge, back, next, clock, onFinish, onSkip }: Props) {
   const [errors, setErrors] = useState(0)
   const [message, setMessage] = useState<Message>({ text: '', wrong: false, count: 0 })
   const [hint, setHint] = useState(false)
@@ -68,7 +68,7 @@ export function ChallengeShell({ challenge, back, clock, onFinish, onSkip }: Pro
         <div className="sheet-in">
           <div className="sheet-actions">
             {solved ? (
-              <a ref={forward} href={back} aria-describedby="sheet-text" className="btn max-sm:w-full">Continuar</a>
+              <a ref={forward} href={next} aria-describedby="sheet-text" className="btn max-sm:w-full">Continuar</a>
             ) : (
               <>
                 {errors >= HINT_AFTER && <button type="button" className="btn" onClick={() => setHint(!hint)}>{hint ? 'Fechar dica' : 'Dica'}</button>}

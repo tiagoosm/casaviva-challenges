@@ -31,6 +31,13 @@ npm run build   # type check, build and offline check
 
 Tailwind CSS officially supports Chrome 111, Safari 16.4 and Firefox 128 onwards. Colours are plain hex so that Chrome 109, the last version for Windows 7, should also work. This has not been tested on such a machine yet.
 
+## Running the activity
+
+- The game opens on the five categories. Every challenge is open from the start, in any order.
+- **Monitor screen:** hold the logo on the first screen for 3 seconds, or add `#/monitor` to the end of the address. It marks challenges as done or not done and restarts the game after a confirmation. It is discreet, not secure: there is no password.
+- **Result:** "Ver resultado" on the first screen. It becomes a full button when the 55 minutes end, and nothing is blocked.
+- **Next student on the same computer:** "Começar do zero", which also asks for confirmation.
+
 ## Structure
 
 ```
@@ -40,7 +47,9 @@ src/
   drag/                moving pieces by drag, by tap and by keyboard
   shell/               challenge screen: progress bar, clock, hint, skip, explanation
   home/                category cards and the trail
-  ui/                  icons
+  finish/              final screen
+  monitor/             screen for the person running the activity
+  ui/                  icons and shared pieces
   challenges/
     registry.ts        the five categories
     computing/         Informática, with the drawn computer in desktop/
