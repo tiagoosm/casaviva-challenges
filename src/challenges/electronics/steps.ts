@@ -1,4 +1,5 @@
 import type { Challenge } from '../types'
+import { GOAL_STAGE } from './alarm'
 import { AlarmChallenge } from './AlarmChallenge'
 import { HouseChallenge } from './HouseChallenge'
 import { KeysChallenge } from './KeysChallenge'
@@ -40,8 +41,7 @@ export const electronics: Challenge[] = [
     id: 'eletronica-4',
     title: 'O alarme',
     icon: 'siren',
-    command: 'A sirene deve tocar se algo abrir com o alarme ligado.',
-    hint: 'Primeiro junte porta e janela: vale uma ou outra. Depois junte com o alarme.',
+    ...GOAL_STAGE,
     solved: 'Casa protegida!',
     explanation: 'A saída de uma porta lógica pode entrar em outra: (porta OU janela) E alarme.',
     Component: AlarmChallenge,

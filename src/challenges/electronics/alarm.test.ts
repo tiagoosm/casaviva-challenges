@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { combinations } from './circuit'
-import { complaint, nextTrial, SOURCES, works } from './alarm'
+import { complaint, exposingTrial, nextTrial, SOURCES, works } from './alarm'
 
 const PIECES = ['E', 'OU', 'NAO']
 
@@ -14,6 +14,14 @@ test('every wrong assembly is caught by some use of the house', () => {
     const caught = combinations(SOURCES).some((s) => complaint({ first, last }, s))
     expect(caught).toBe(!works({ first, last }))
   }
+})
+test('a wrong assembly that looks fine is sent to the use that shows the fault', () => {
+  expect(exposingTrial({ first: 'E', last: 'OU' })).toBe('Agora ligue o alarme e deixe tudo fechado.')
+  expect(exposingTrial({ first: 'NAO', last: 'E' })).toBe('Agora ligue o alarme e deixe tudo fechado.')
+  expect(exposingTrial({ first: 'OU', last: 'E' })).toBeNull()
+})
+test('the trials do not claim what the siren is doing', () => {
+  for (const seen of [[], ['100'], ['100', '101']]) expect(nextTrial(seen)).not.toMatch(/Quieto|Tocou/)
 })
 test('the sentence tells what happened', () => {
   expect(complaint({ first: 'E', last: 'OU' }, { door: false, window: false, armed: true })).toContain('tudo fechado')

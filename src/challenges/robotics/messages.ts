@@ -27,6 +27,7 @@ export function explain({ load, stop }: Result, parts: Part[]): string {
     case 'empty-pin': return `O pino ${pin} está vazio. A corrente sai dele.`
     case 'other-pin': return `O fio está no ${hole}. A corrente sai do pino ${pin}.`
     case 'short': return kind === 'button' ? `O pino ${pin} foi direto para o GND, sem passar pelo botão.` : `A corrente foi direto para o GND, sem passar pelo ${it}.`
+    case 'power-short': return `O ${hole.replace('pino ', '')} está ligado direto no GND. Isso desligaria a placa. Tire esse fio.`
     case 'joined': return `Os pinos ${pin} e ${'hole' in at ? at.hole : ''} estão ligados no mesmo grupo de furos. Separe os dois.`
     case 'loose': return 'A corrente parou na ponta solta. Encaixe em um furo.'
     case 'missing': return `A corrente parou aqui. Falta o ${it} neste grupo de furos.`

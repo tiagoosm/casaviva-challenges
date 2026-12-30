@@ -81,7 +81,7 @@ export function neighbour(hole: Hole, key: string, layout: Layout): Hole {
   return best
 }
 
-const RAIL_NAMES: Record<string, string> = { 't+': 'linha + de cima', 't-': 'linha − de cima', 'b+': 'linha + de baixo', 'b-': 'linha − de baixo' }
+const RAIL_NAMES: Record<string, string> = { 't+': 'linha vermelha de cima', 't-': 'linha azul de cima', 'b+': 'linha vermelha de baixo', 'b-': 'linha azul de baixo' }
 export function holeName(hole: Hole): string {
   const net = netOf(hole)
   if (net === 'GND') return 'GND'

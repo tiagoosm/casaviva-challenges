@@ -67,7 +67,8 @@ export function HouseChallenge({ onError, say, onProgress, onSolved }: Challenge
     if (wrong) return onError(wrong)
     if (works(socket, gate)) {
       record([...proofs, proof])
-      say(WORKED[proof])
+      const bellReady = socket === 'bell' && ['front', 'back'].every((p) => p === proof || proofs.includes(p))
+      say(bellReady ? 'Campainha pronta. Agora a luz.' : WORKED[proof])
     }
   }
 

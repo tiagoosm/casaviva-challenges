@@ -31,7 +31,13 @@ const same = (a: Held | null, b: Held | null) => !!a && !!b && a.id === b.id && 
 
 export function Workbench({ task, onError, say, onProgress, onStage, onSolved }: ChallengeProps & { task: Task }) {
   const [parts, setParts] = useState(task.start)
-  const [held, setHeld] = useState<Held | null>(null)
+  const [held, showHeld] = useState<Held | null>(null)
+  /** The same as `held`, already right when a quick flick ends before the next drawing. */
+  const grip = useRef<Held | null>(null)
+  const setHeld = (next: Held | null) => {
+    grip.current = next
+    showHeld(next)
+  }
   const [aim, setAim] = useState<Aim | null>(null)
   const [strip, setStrip] = useState<Hole | null>(null)
   const [cursor, setCursor] = useState<Hole | null>(null)
@@ -73,7 +79,7 @@ export function Workbench({ task, onError, say, onProgress, onStage, onSolved }:
     if (solved.current) return
     setParts(next)
     setPhase({ name: 'idle' })
-    if (phase.name === 'armed' || phase.name === 'alarm') onStage(ALARM_BUILD)
+    if (task.ending === 'alarm') onStage(ALARM_BUILD)
     const [before, now] = [progressOf(task.start, task.loads), progressOf(next, task.loads)]
     onProgress(Math.max(0, ((now - before) / (1 - before)) * 0.9))
     say(message)
@@ -179,6 +185,7 @@ export function Workbench({ task, onError, say, onProgress, onStage, onSolved }:
         if (hole) say(stripText(hole))
         return
       }
+      const held = grip.current
       if (!held) return
       if (now.mode === 'drag' && !moved) {
         if (now.wasHeld) setHeld(null)
@@ -331,6 +338,7 @@ export function Workbench({ task, onError, say, onProgress, onStage, onSolved }:
   }, [phase])
 
   function soundAlarm() {
+    if (phase.name === 'alarm') return // pressing again must not start the wait over
     wakeSound()
     sound(1.4)
     setPhase({ name: 'alarm' })

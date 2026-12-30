@@ -10,6 +10,7 @@ type EditorProps = { file: string; running: boolean; onRun(): void; onStop(): vo
 /** The code window, with one button that runs and stops. */
 export function Editor({ file, running, onRun, onStop, children, tray }: EditorProps) {
   const box = useRef<HTMLElement>(null)
+  const started = useRef(0)
   const last = useRef(new Map<string, { x: number; y: number }>())
 
   // Lines glide to their new place, so the student sees what moved.
@@ -33,8 +34,9 @@ export function Editor({ file, running, onRun, onStop, children, tray }: EditorP
         <button
           type="button"
           className={`btn py-run ${running ? 'btn-quiet' : ''}`}
-          onClick={(e) => {
-            if (running && e.detail > 1) return // a double click must not stop what it just started
+          onClick={() => {
+            if (running && Date.now() - started.current < 400) return // a double tap must not stop what it just started
+            started.current = Date.now()
             // On a small phone the page may be scrolled: show the code and the scene together.
             if (!running) box.current!.parentElement!.scrollIntoView({ block: 'nearest' })
             if (running) onStop()

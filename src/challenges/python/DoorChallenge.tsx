@@ -38,7 +38,14 @@ export function DoorChallenge({ onError, say, onProgress, onSolved }: ChallengeP
   const crashed = over ? now.robots.map((r) => r.problem && r.line) : []
   const mark = (id: string): Mark => (crashed.includes(id) ? 'bad' : player.running && now.line === id ? 'active' : undefined)
   const slot = (id: Slot, name: string) => (
-    <button type="button" {...drag.target(id)} className="py-slot" data-empty={!filling[id] || undefined} aria-label={`${name}: ${filling[id] ?? 'vazio'}`}>
+    <button
+      type="button"
+      {...drag.target(id)}
+      onClick={() => {
+        if (!drag.held) say('Escolha uma peça e encaixe aqui.')
+        drag.target(id).onClick()
+      }}
+      className="py-slot" data-empty={!filling[id] || undefined} aria-label={`${name}: ${filling[id] ?? 'vazio'}`}>
       {filling[id] ? <Code>{filling[id]}</Code> : '?'}
     </button>
   )

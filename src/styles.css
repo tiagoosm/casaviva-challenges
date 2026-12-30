@@ -111,6 +111,11 @@
   .sheet[data-mood='good'] .sheet-title { color: #6be3b2; }
   .sheet[data-mood='wrong'] { background: #4d3a1c; border-color: #4d3a1c; }
   .sheet[data-mood='wrong'] .sheet-title { color: #ffcb66; }
+  .turn { display: none; }
+  @media (max-height: 480px) and (orientation: landscape) and (pointer: coarse) {
+    .turn { display: block; margin: 0 16px 8px; padding: 6px 14px; border-radius: 12px; background: var(--color-panel); color: var(--color-mut); font-size: 17px; font-weight: 600; }
+  }
+  @media (max-height: 500px) { .sheet .sheet-in { min-height: 52px; padding-block: 6px 10px; } } /* phone held sideways */
   @media (max-width: 639px) {
     /* The buttons float beside the text, so the sheet hides as little of the scene as possible. */
     .sheet:not([data-mood='good']) .sheet-in { display: block; }

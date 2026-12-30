@@ -74,7 +74,7 @@ button.wb-button:active { transform: translateY(5px); box-shadow: none; }
 
 /* ---- 2. cinema ---- */
 .wb-cinema { padding-bottom: 0; }
-.wb-page > .wb-spread { position: absolute; top: 50%; left: 50%; width: 160%; aspect-ratio: 1; margin: -80% 0 0 -80%; border-radius: 50%; animation: wb-spread 700ms cubic-bezier(0.3, 0.6, 0.4, 1); }
+.wb-page > .wb-spread { position: absolute; top: 50%; left: 50%; width: 230%; aspect-ratio: 1; margin: -115% 0 0 -115%; border-radius: 50%; animation: wb-spread 700ms cubic-bezier(0.3, 0.6, 0.4, 1); }
 @keyframes wb-spread { from { transform: scale(0); } to { transform: scale(1); } }
 .wb-page > .wb-stars, .wb-night .wb-stars { position: absolute; inset: 0; width: 100%; height: 100%; }
 .wb-over { z-index: 1; padding: 0 8px; }

@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { useDrag } from '../../drag/useDrag'
 import { Icon } from '../../ui/Icon'
 import type { ChallengeProps } from '../types'
-import { EMPTY, MAX_TITLE, missing, missingText, OPTIONS, titleSize, type Card, type Kind } from './card'
+import { EMPTY, hasText, MAX_TITLE, missing, missingText, OPTIONS, titleSize, type Card, type Kind } from './card'
 import { Sticker, type StickerName } from './stickers'
 import { Code, Line, Slot, Studio } from './Studio'
 
@@ -29,6 +29,7 @@ export function CardChallenge({ onError, say, onProgress, onSolved }: ChallengeP
   const drag = useDrag((id, target) => {
     if (target !== kind && target !== 'page') return say(KINDS.find((k) => k.id === kind)!.place)
     change({ ...card, [kind]: id })
+    if (kind === 'art' || kind === 'action') setPlay({ ...play, action: '' }) // wait for the next press
   }, kind)
 
   function finish() {
@@ -118,7 +119,7 @@ export function CardChallenge({ onError, say, onProgress, onSolved }: ChallengeP
         )}
       </div>
       <div className="wb-words">
-        {card.title.trim() ? (
+        {hasText(card.title) ? (
           <h2 data-part="title" className="wb-h1" data-size={titleSize(card.title.trim())}>{card.title}</h2>
         ) : (
           <button type="button" data-part="title" className="wb-hole" onClick={() => input.current?.focus()}>título</button>

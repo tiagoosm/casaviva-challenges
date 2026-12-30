@@ -28,7 +28,7 @@ function next(now: StreetStep, { id, code }: StreetLine): StreetStep {
       return { ...step, light: 'amarelo', cars: 'slowing' }
     case 'semaforo.vermelho()':
       if (now.light === 'verde') return { ...step, light: 'vermelho', cars: 'braking', problem: 'O vermelho veio sem aviso e o carro freou em cima da faixa.' }
-      if (now.light === 'vermelho') return { ...step, problem: 'O sinal já estava vermelho. Os carros continuaram parados.' }
+      if (now.light === 'vermelho') return { ...step, problem: 'O sinal já estava vermelho. Comece com o verde, para os carros passarem.' }
       return { ...step, light: 'vermelho', cars: 'stopped' }
     case 'robo.atravessar()':
       if (now.light !== 'vermelho')

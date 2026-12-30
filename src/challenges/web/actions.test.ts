@@ -5,6 +5,7 @@ test('an action sits on one button at a time, and swaps with what was there', ()
   const one = attach(['', ''], 'girar', 0)
   expect(one).toEqual(['girar', ''])
   expect(attach(one, 'girar', 1)).toEqual(['', 'girar'])
+  expect(attach(['noite', 'subir'], 'noite', 1)).toEqual(['subir', 'noite'])
   expect(attach(one, 'subir', 0)).toEqual(['subir', ''])
 })
 test('each action does its own thing', () => {

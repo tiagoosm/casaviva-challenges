@@ -5,7 +5,9 @@ import { contrast, INK } from './colors'
 test('a card is complete when no part is missing', () => {
   expect(missing(EMPTY)).toEqual(['title', 'color', 'art', 'label', 'action'])
   expect(missing({ title: 'Oi', color: 'gold', art: 'gato', label: 'Oba!', action: 'girar' })).toEqual([])
-  expect(missing({ title: '   ', color: 'gold', art: 'gato', label: 'Oba!', action: 'girar' })).toEqual(['title'])
+  for (const title of ['   ', '\u200b', '\u00a0\u2060'])
+    expect(missing({ title, color: 'gold', art: 'gato', label: 'Oba!', action: 'girar' })).toEqual(['title'])
+  expect(missing({ title: '🎸', color: 'gold', art: 'gato', label: 'Oba!', action: 'girar' })).toEqual([])
 })
 test('the missing parts are named in a sentence', () => {
   expect(missingText(['color'])).toBe('Falta escolher a cor.')

@@ -11,7 +11,7 @@ export type Load = { pin: Hole; kind: PartKind; resistor: boolean }
 export type Step = { part: Part; from: number; to: number }
 export type Reason =
   | 'empty-pin' | 'other-pin' | 'short' | 'joined' | 'loose' | 'missing' | 'open' | 'no-return' | 'wrong-return'
-  | 'reversed' | 'same-strip' | 'skipped' | 'wrong-part' | 'no-resistor' | 'strong' | 'weak' | 'always-pressed'
+  | 'reversed' | 'same-strip' | 'skipped' | 'wrong-part' | 'no-resistor' | 'strong' | 'weak' | 'always-pressed' | 'power-short'
 export type Place = { hole: Hole } | { part: string; leg?: number }
 export type Result = { load: Load; path: Step[]; stop?: { reason: Reason; at: Place } }
 
@@ -62,6 +62,11 @@ const ohmsOf = (path: Step[]) => path.reduce((sum, { part }) => sum + (OHMS[part
 function checkLoad(parts: Part[], load: Load, pins: Hole[]): Result {
   const { pin, kind } = load
   const stop = (reason: Reason, at: Place, path: Step[] = []): Result => ({ load, path, stop: { reason, at } })
+  const wires = parts.filter((p) => p.kind === 'wire')
+  /** Whether wires alone join two nets. */
+  const reaches = (a: string, b: string) => a === b || walk(wires, a, false).some((path) => path.some((s) => legNet(s.part, s.to) === b))
+  const power = ['5V', '3V3', 'VIN'].find((p) => reaches(p, 'GND'))
+  if (power) return stop('power-short', { hole: power })
   const holes = parts.flatMap((p) => p.legs)
   if (!holes.includes(pin)) {
     const stray = holes.find((h) => h && isPin(h) && netOf(h) !== 'GND' && !pins.includes(h))
@@ -95,17 +100,23 @@ function checkLoad(parts: Part[], load: Load, pins: Hole[]): Result {
     if (part.some(isStranger)) return
     if (!touched.has(end(part))) touched.set(end(part), part)
   })
+  // With both sides on GND nothing is left to push the current through the part.
+  const isWorking = (step: Step) => isTarget(step) && !(isPolar(kind) && reaches(legNet(step.part, 0)!, 'GND'))
+  /** Turned around, would this part be on a way from the pin to GND? */
+  const turningHelps = (part: Part) => {
+    const turned = { ...part, legs: [...part.legs].reverse() }
+    return walk(parts.map((p) => (p === part ? turned : p)), pin, false).some((path) => end(path) === 'GND' && path.some((s) => s.part === turned && isWorking(s)))
+  }
   const targets = parts.filter((p) => p.kind === kind)
-  const isWired = (a: string, b: string) => walk(parts.filter((p) => p.kind === 'wire'), a, false).some((path) => a === b || path.some((s) => legNet(s.part, s.to) === b))
   for (const part of targets) {
     const [plus, minus] = [legNet(part, 0), legNet(part, 1)]
     if (!plus || !minus) continue
     const way = touched.get(plus) ?? touched.get(minus)
-    if (way && isWired(plus, minus)) return stop('same-strip', { part: part.id }, way)
-    if (isPolar(kind) && !touched.has(plus) && touched.has(minus)) return stop('reversed', { part: part.id }, touched.get(minus))
+    if (way && reaches(plus, minus)) return stop('same-strip', { part: part.id }, way)
+    if (isPolar(kind) && !touched.has(plus) && touched.has(minus) && (!complete.length || turningHelps(part))) return stop('reversed', { part: part.id }, touched.get(minus))
   }
 
-  const good = complete.filter((path) => path.some(isTarget))
+  const good = complete.filter((path) => path.some(isWorking))
   if (good.length) {
     const at = { part: good[0].find(isTarget)!.part.id }
     const ohms = good.map(ohmsOf)
@@ -113,7 +124,8 @@ function checkLoad(parts: Part[], load: Load, pins: Hole[]): Result {
     if (load.resistor && Math.min(...ohms) > 1500) return stop('weak', at, good[0])
     return { load, path: good[0] }
   }
-  if (complete.length) return stop('skipped', { hole: endHole(complete[0], pin) }, complete[0])
+  const skipped = complete.find((path) => !path.some(isTarget)) ?? complete[0]
+  if (skipped) return stop('skipped', { hole: endHole(skipped, pin) }, skipped)
 
   // A dead end: show the longest useful way the current found.
   const passed = (path: Step[]) => path.some(isTarget)

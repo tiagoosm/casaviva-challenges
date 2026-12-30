@@ -5,6 +5,7 @@ import { colorOf, COLORS, verdict, type Page } from './colors'
 import { Cinema, Stars } from './stickers'
 import { Code, DROPPED_ON_PAGE, Line, Slot, Studio, Tray } from './Studio'
 
+export const DAY = { command: 'Deixe o fundo azul-escuro.', hint: 'O fundo fica na linha background. O azul-escuro se chama navy.' }
 const NIGHT = { command: 'Troque a cor do texto.', hint: 'O texto fica na linha color. No escuro, use uma cor clara.' }
 const PROPERTIES = [
   { id: 'background', label: 'Cor do fundo', part: 'bg' },
@@ -23,7 +24,7 @@ export function ColorChallenge({ onError, say, onProgress, onStage, onSolved }: 
     setBefore(page.background)
     setPage(next)
     onProgress({ day: 0, hidden: 0.5, right: 1 }[result])
-    if (result !== 'day') onStage(NIGHT)
+    onStage(result === 'day' ? DAY : NIGHT)
     if (result === 'right') onSolved()
     else if (property === 'color') onError(result === 'day' ? `color mudou a cor do texto para ${name}. O fundo continuou igual.` : `Com o texto ${name}, ainda não dá para ler no escuro.`)
     else if (result === 'day') onError(`O fundo ficou ${name}. À noite, o céu é azul-escuro.`)
