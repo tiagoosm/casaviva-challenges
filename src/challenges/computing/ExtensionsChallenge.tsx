@@ -3,26 +3,17 @@ import { useDrag } from '../../drag/useDrag'
 import type { ChallengeProps } from '../types'
 import { FileArt } from './desktop/art'
 import { Desktop, Window } from './desktop/Desktop'
+import { ARRIVALS, DOWNLOADS_STAGE, ENDINGS, fits, isCut, NARROWEST, SHOWS_ALL, STUBS, WIDEST } from './extensions'
 import { KIND_NAMES, kindOf, type Kind } from './files'
 
-const STUBS: { id: string; kind: Kind }[] = [
-  { id: 'foto-praia', kind: 'photo' },
-  { id: 'musica-rap', kind: 'music' },
-  { id: 'texto-aula', kind: 'text' },
-  { id: 'video-gol', kind: 'video' },
-]
-const ENDINGS = ['.mp4', '.jpg', '.pdf', '.mp3']
-
-export function ExtensionsChallenge({ onError, say, onProgress, onSolved }: ChallengeProps) {
+export function ExtensionsChallenge({ onError, say, onProgress, onStage, onSolved }: ChallengeProps) {
   const [plugged, setPlugged] = useState<Record<string, string>>({})
   const [arrived, setArrived] = useState(false)
 
   const drag = useDrag((ending, id) => {
-    const stub = STUBS.find((s) => s.id === id)
-    if (!stub || plugged[id]) return
-    const kind = kindOf(id + ending)
-    if (kind !== stub.kind) {
-      onError(`${ending} é final de ${KIND_NAMES[kind as Kind]}. O arquivo ${id} continuou em branco.`)
+    if (plugged[id]) return
+    if (!fits(id, ending)) {
+      onError(`${ending} é final de ${KIND_NAMES[kindOf(id + ending) as Kind]}. O arquivo ${id} continuou em branco.`)
       return
     }
     const next = { ...plugged, [id]: ending }
@@ -30,6 +21,7 @@ export function ExtensionsChallenge({ onError, say, onProgress, onSolved }: Chal
     onProgress(Object.keys(next).length / 6) // the download window is the last third
     if (Object.keys(next).length < STUBS.length) return
     setArrived(true)
+    onStage(DOWNLOADS_STAGE)
     say('Chegaram 3 arquivos. Um deles está escondendo o fim do nome. Puxe a borda da coluna Nome.')
   })
 
@@ -66,15 +58,7 @@ export function ExtensionsChallenge({ onError, say, onProgress, onSolved }: Chal
   )
 }
 
-const ARRIVALS = [
-  { name: 'praia.jpg', size: '2 MB' },
-  { name: 'foto.jpg.exe', size: '9 MB' },
-  { name: 'show.mp3', size: '4 MB' },
-]
-const WIDEST = 6 // extra characters the Nome column can gain
-const SHOWS_ALL = 3.2 // enough for the longest name
-
-function Downloads({ onError, say, onProgress, onSolved }: ChallengeProps) {
+function Downloads({ onError, say, onProgress, onSolved }: Omit<ChallengeProps, 'onStage'>) {
   const [extra, setExtra] = useState(0)
   const [grab, setGrab] = useState<{ x: number; extra: number } | null>(null)
   const [deleted, setDeleted] = useState(false)
@@ -115,8 +99,7 @@ function Downloads({ onError, say, onProgress, onSolved }: ChallengeProps) {
       if (e.key === 'ArrowLeft') widen(extra - 2)
     },
   }
-  // 9.3 characters fit "praia.jpg" whole and cut "foto.jpg.exe" right after ".jpg".
-  const columns = { gridTemplateColumns: `calc(${9.3 + extra}ch + 58px) 1fr` }
+  const columns = { gridTemplateColumns: `calc(${NARROWEST + extra}ch + 58px) 1fr` }
 
   return (
     <Desktop trash={drag.target('trash')} trashFull={deleted}>
@@ -152,7 +135,7 @@ function Downloads({ onError, say, onProgress, onSolved }: ChallengeProps) {
                   <button
                     type="button"
                     {...drag.piece(name)}
-                    aria-label={revealed ? name : `${name.slice(0, 8)}, nome cortado`}
+                    aria-label={isCut(name, extra) ? `${name.slice(0, 8)}, nome cortado` : name}
                     className="grid min-h-14 w-full items-center bg-white font-mono text-sm sm:text-base data-held:bg-wire"
                     style={columns}
                   >

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 
 /** Hills with a radio mast, drawn in a 100 x 60 space so it can be sampled at any size. */
-export function paint(ctx: CanvasRenderingContext2D) {
+function paint(ctx: CanvasRenderingContext2D) {
   const shape = (color: string, draw: () => void) => {
     ctx.fillStyle = color
     ctx.beginPath()

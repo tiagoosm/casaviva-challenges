@@ -22,6 +22,7 @@ type Props = { value: Piece[]; onChange(value: Piece[]): void; onTested(level: S
 export function PasswordPanel({ value, onChange, onTested }: Props) {
   const [guess, setGuess] = useState<string | null>(null)
   const [fell, setFell] = useState(false)
+  const field = useRef<HTMLDivElement>(null)
   const timer = useRef<ReturnType<typeof setInterval>>(undefined)
   const level = strength(value)
   const testing = guess !== null
@@ -32,13 +33,16 @@ export function PasswordPanel({ value, onChange, onTested }: Props) {
     if (testing) return
     setFell(false)
     onChange(next)
+    field.current?.focus({ preventScroll: true }) // the piece just pressed is about to move away
   }
   const drag = useDrag((text) => {
     const piece = PIECES.find((p) => p.text === text)
     if (piece && !value.some((p) => p.text === text)) change([...value, piece])
   }, 'field')
 
+  const idle = !testing && value.length > 0
   function test() {
+    if (!idle) return
     let round = 0
     setFell(false)
     setGuess(GUESSES[0])
@@ -57,7 +61,7 @@ export function PasswordPanel({ value, onChange, onTested }: Props) {
       <div className="flex min-w-0 flex-col gap-3">
         <div>
           <p id="pw-label" className="mb-1 font-bold">Nova senha</p>
-          <div {...drag.target('field')} aria-labelledby="pw-label" className="flex min-h-16 flex-wrap items-center gap-1 rounded-2xl border-[3px] border-line bg-white p-2 data-over:border-wire data-over:bg-[#fff6da]">
+          <div ref={field} tabIndex={-1} role="group" {...drag.target('field')} aria-labelledby="pw-label" className="flex min-h-16 flex-wrap items-center gap-1 rounded-2xl border-[3px] border-line bg-white p-2 data-over:border-wire data-over:bg-[#fff6da]">
             {value.length === 0 && <span className="px-1 text-ink-soft">Coloque peças aqui</span>}
             {value.map((p) => (
               <button key={p.text} type="button" onClick={() => change(value.filter((v) => v !== p))} aria-label={`Tirar ${p.text}`} className="wake press flex min-h-11 items-center gap-2 rounded-xl bg-[#dbe7f5] px-3 font-mono text-lg font-bold">
@@ -79,7 +83,7 @@ export function PasswordPanel({ value, onChange, onTested }: Props) {
         <div className="flex flex-1 flex-col items-stretch gap-2 text-center sm:w-full sm:flex-none">
           <p className="font-bold" aria-live="polite">{value.length === 0 ? 'Sem senha' : STRENGTH_LABEL[level]}</p>
           <p className="h-8 rounded-lg bg-ink font-mono leading-8 text-wire" aria-hidden="true">{guess ?? (fell ? 'abriu' : '')}</p>
-          <button type="button" className="btn btn-main px-4!" disabled={testing || value.length === 0} onClick={test}>Tentar abrir</button>
+          <button type="button" className="btn px-4!" aria-disabled={!idle} onClick={test}>Tentar abrir</button>
         </div>
       </div>
     </div>

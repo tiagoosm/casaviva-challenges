@@ -28,8 +28,18 @@ export function useDrag(onDrop: (piece: string, target: string) => void, only?: 
       if ((e.target as Element).closest('[data-piece], [role="slider"]')) e.preventDefault()
     }
     document.addEventListener('touchmove', noFling, { passive: false })
+    // If the piece leaves the page in mid-drag, its own handlers never hear the release.
+    const released = (e: globalThis.PointerEvent) => {
+      if (live.current.press?.pointer !== e.pointerId) return
+      send({ type: 'cancel', pointer: e.pointerId })
+      dropGhost(false)
+    }
+    window.addEventListener('pointerup', released)
+    window.addEventListener('pointercancel', released)
     return () => {
       document.removeEventListener('touchmove', noFling)
+      window.removeEventListener('pointerup', released)
+      window.removeEventListener('pointercancel', released)
       ghost.current?.remove()
     }
   }, [])
@@ -84,7 +94,9 @@ export function useDrag(onDrop: (piece: string, target: string) => void, only?: 
     },
     onClick(e: MouseEvent) {
       e.stopPropagation() // a piece can sit inside a target
-      if (e.detail === 0) send({ type: 'pick', piece: id }) // keyboard; pointers were handled above
+      if (e.detail !== 0) return // pointers were handled above
+      dropGhost(false)
+      send({ type: 'pick', piece: id })
     },
   })
 

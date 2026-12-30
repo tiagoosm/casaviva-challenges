@@ -19,7 +19,9 @@ type Props = { chosen?: Category; progress: Progress; clock: ReactNode; onReset(
 export function Home({ chosen, progress, clock, onReset }: Props) {
   const isWide = useSyncExternalStore(watchWide, () => wide.matches)
   const dialog = useRef<HTMLDialogElement>(null)
-  const title = useScreenTitle(chosen?.id ?? 'home')
+  // With the cards still on screen, choosing one must not pull focus away from it.
+  const title = useScreenTitle(isWide ? 'wide' : (chosen?.id ?? 'home'))
+  const keep = useRef<HTMLButtonElement>(null)
   const category = chosen ?? CATEGORIES[0]
   const look = `look-${CATEGORIES.indexOf(category)}`
   const ready = category.steps.some(isPlayable)
@@ -56,17 +58,20 @@ export function Home({ chosen, progress, clock, onReset }: Props) {
             </li>
           ))}
         </ul>
-        <button type="button" className="press mt-3 min-h-11 self-start px-1 font-bold text-mut underline-offset-4 hover:underline" onClick={() => dialog.current?.showModal()}>
+        <button type="button" className="press mt-3 min-h-11 self-start px-1 font-bold text-mut underline-offset-4 hover:underline" onClick={() => {
+            dialog.current?.showModal()
+            keep.current?.focus() // never start on the button that erases
+          }}>
           Começar do zero
         </button>
       </section>
       {isWide && trail}
-      <dialog ref={dialog} className="m-auto w-[min(92vw,27rem)] rounded-3xl bg-white p-6 text-ink backdrop:bg-[rgb(16_22_30/0.75)]">
-        <h2 className="text-2xl leading-tight font-extrabold">Apagar tudo e começar do zero?</h2>
+      <dialog ref={dialog} aria-labelledby="reset-title" className="m-auto w-[min(92vw,27rem)] rounded-3xl bg-white p-6 text-ink backdrop:bg-[rgb(16_22_30/0.75)]">
+        <h2 id="reset-title" className="text-2xl leading-tight font-extrabold">Apagar tudo e começar do zero?</h2>
         <p className="mt-2 text-lg leading-snug">Os desafios feitos e o tempo deste aparelho serão apagados.</p>
         <form method="dialog" className="mt-5 flex flex-wrap gap-3">
-          <button className="btn btn-main" onClick={onReset}>Apagar tudo</button>
-          <button className="btn btn-quiet">Continuar jogando</button>
+          <button className="btn" onClick={onReset}>Apagar tudo</button>
+          <button ref={keep} className="btn btn-quiet">Continuar jogando</button>
         </form>
       </dialog>
     </main>

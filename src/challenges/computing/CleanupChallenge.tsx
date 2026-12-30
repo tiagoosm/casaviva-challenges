@@ -1,12 +1,11 @@
 import { useState, type ReactNode } from 'react'
-import { useDrag } from '../../drag/useDrag'
 import type { ChallengeProps } from '../types'
-import { CLEANUP_FILES, passwordDone, solvedCount, START, type Cleanup } from './cleanup'
+import { CLEANUP_FILES, judge, passwordDone, progressOf, solvedCount, START, type Cleanup } from './cleanup'
 import { FileArt, KeyArt, MailArt } from './desktop/art'
 import { Desktop, Window } from './desktop/Desktop'
-import { Filing } from './desktop/Filing'
+import { useFiling } from './desktop/Filing'
 import { kindOf, type Kind } from './files'
-import { weakness, type Piece } from './password'
+import { weakness, type Piece, type Strength } from './password'
 import { PasswordPanel } from './PasswordPanel'
 
 const ATTACHMENTS = ['convite.pdf', 'boleto.pdf.exe']
@@ -20,15 +19,28 @@ export function CleanupChallenge({ onError, say, onProgress, onSolved }: Challen
   function update(change: Partial<Cleanup>, message: string) {
     const next = { ...state, ...change }
     setState(next)
-    onProgress(solvedCount(next) / 3)
+    onProgress(progressOf(next))
     if (solvedCount(next) > solvedCount(state)) say(message)
     if (solvedCount(next) === 3) onSolved()
   }
 
-  const drag = useDrag((name) => {
-    if (kindOf(name) !== 'program') return onError('Esse termina em .pdf, é um texto de verdade. Pode ficar.')
-    update({ attachmentDeleted: true }, 'O anexo era um programa disfarçado. Já foi embora.')
+  const { drag, desk } = useFiling({
+    files: CLEANUP_FILES,
+    filed: state.filed,
+    onError,
+    onFiled: (id) => update({ filed: [...state.filed, id] }, 'Arquivos no lugar.'),
+    onOther(piece, target) {
+      const verdict = judge(piece, target)
+      if (verdict === 'delete') update({ attachmentDeleted: true }, 'O anexo era um programa disfarçado. Já foi embora.')
+      else if (verdict.wrong) onError(verdict.text)
+      else say(verdict.text)
+    },
   })
+  function tested(level: Strength) {
+    if (level === 'centuries') update({ password: draft }, 'Senha forte no lugar da fraca.')
+    else if (passwordDone(state)) say('A senha forte já está valendo. Essa ficou só no treino.')
+    else onError(weakness(draft))
+  }
 
   const task = (id: 'mail' | 'password', label: string, Icon: () => ReactNode, pending: boolean) => (
     <button
@@ -56,14 +68,7 @@ export function CleanupChallenge({ onError, say, onProgress, onSolved }: Challen
       }
     >
       {/* The password window is tall, so it takes the place of the files instead of covering them. */}
-      {open !== 'password' && (
-        <Filing
-          files={CLEANUP_FILES}
-          filed={state.filed}
-          onError={onError}
-          onFiled={(id) => update({ filed: [...state.filed, id] }, 'Arquivos no lugar.')}
-        />
-      )}
+      {open !== 'password' && desk}
       {open === 'mail' && (
         <Window title="E-mail" onClose={() => setOpen(null)} className="absolute inset-x-2 top-2 z-10 mx-auto max-w-lg">
           <div className="p-4">
@@ -85,11 +90,7 @@ export function CleanupChallenge({ onError, say, onProgress, onSolved }: Challen
       {open === 'password' && (
         <div className="p-2 pb-4">
           <Window title="Trocar senha" onClose={() => setOpen(null)} className="mx-auto max-w-2xl">
-          <PasswordPanel
-            value={draft}
-            onChange={setDraft}
-            onTested={(level) => (level === 'centuries' ? update({ password: draft }, 'Senha forte no lugar da fraca.') : onError(weakness(draft)))}
-          />
+          <PasswordPanel value={draft} onChange={setDraft} onTested={tested} />
         </Window>
         </div>
       )}

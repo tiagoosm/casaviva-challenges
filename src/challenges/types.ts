@@ -8,6 +8,8 @@ export type ChallengeProps = {
   say(message: string): void
   /** How much of the challenge is ready, from 0 to 1. */
   onProgress(part: number): void
+  /** The challenge moved to a second part with its own command. */
+  onStage(stage: { command: string; hint: string }): void
   onSolved(): void
 }
 /** A stop on the trail. Without a component it is still being built. */

@@ -32,14 +32,13 @@ export function ScamChallenge({ onError, say, onProgress, onSolved }: ChallengeP
           <p aria-hidden={!peeled} className={`flex items-center rounded-md bg-wire px-3 py-2 font-mono text-[15px] leading-snug font-bold ${peeled ? '' : 'invisible'}`}>{p.under}</p>
         )}
         <button
-          key={nudged.id === id ? nudged.times : 0}
           type="button"
           onClick={() => touch(p)}
-          disabled={peeled}
+          aria-disabled={peeled}
           data-peeled={peeled || undefined}
-          className={`sticker min-h-11 rounded-md bg-white px-3 py-2 text-left leading-snug hover:bg-[#e8f0f9] ${nudged.id === id ? 'nudge' : ''} ${look}`}
+          className={`sticker min-h-11 rounded-md bg-white px-3 py-2 text-left leading-snug hover:bg-[#e8f0f9] ${look}`}
         >
-          {p.text}
+          <span key={nudged.id === id ? nudged.times : 0} className={nudged.id === id ? 'nudge block' : 'block'}>{p.text}</span>
         </button>
       </div>
     )

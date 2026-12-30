@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Challenge } from '../challenges/types'
 import { Icon } from '../ui/Icon'
 import { useScreenTitle } from './useScreenTitle'
@@ -16,11 +16,21 @@ export function ChallengeShell({ challenge, back, clock, onFinish, onSkip }: Pro
   const [part, setPart] = useState(0)
   const [solved, setSolved] = useState(false)
   const finished = useRef(false) // two quick correct moves must not finish twice
-  const title = useScreenTitle(challenge.id)
+  const [stage, setStage] = useState({ command: challenge.command, hint: challenge.hint })
+  const title = useScreenTitle(stage.command)
+  const forward = useRef<HTMLAnchorElement>(null)
+  useEffect(() => {
+    if (solved) forward.current?.focus({ preventScroll: true })
+  }, [solved])
 
   function show(text: string, wrong: boolean) {
     setHint(false)
     setMessage((m) => ({ text, wrong, count: m.count + 1 }))
+  }
+  function progress(next: number) {
+    // Getting it right clears the last mistake.
+    if (next > part && message.wrong) show('', false)
+    setPart(next)
   }
   function solve() {
     if (finished.current) return
@@ -37,7 +47,7 @@ export function ChallengeShell({ challenge, back, clock, onFinish, onSkip }: Pro
   const [mood, heading, text] = solved
     ? ['good', challenge.solved, challenge.explanation]
     : hint
-      ? ['quiet', 'Dica', challenge.hint]
+      ? ['quiet', 'Dica', stage.hint]
       : [message.wrong ? 'wrong' : 'quiet', message.wrong ? 'Ainda não' : '', message.text]
 
   return (
@@ -49,24 +59,29 @@ export function ChallengeShell({ challenge, back, clock, onFinish, onSkip }: Pro
         </div>
         {clock}
       </div>
-      <h1 ref={title} tabIndex={-1} className="mx-auto w-full max-w-6xl px-4 pt-1 pb-2 text-2xl leading-tight font-extrabold sm:px-8 sm:text-3xl">{challenge.command}</h1>
+      <h1 ref={title} tabIndex={-1} className="mx-auto w-full max-w-6xl px-4 pt-1 pb-2 text-2xl leading-tight font-extrabold sm:px-8 sm:text-3xl">{stage.command}</h1>
       <div className="mx-auto flex min-h-[430px] w-full max-w-6xl flex-1 px-2 sm:px-8">
-        <challenge.Component onError={fail} say={(t) => finished.current || show(t, false)} onProgress={setPart} onSolved={solve} />
+        <challenge.Component onError={fail} say={(t) => finished.current || show(t, false)} onProgress={progress} onStage={setStage} onSolved={solve} />
       </div>
       <div className="sheet" data-mood={mood}>
-        <div key={`${mood}${message.count}`} className="sheet-in">
-          <p aria-live="polite" className="min-w-0 flex-1 basis-56 text-lg leading-snug font-medium">
-            {heading && <strong className="sheet-title">{heading}</strong>}
-            {text}
+        <div className="sheet-in">
+          <div className="sheet-actions">
+            {solved ? (
+              <a ref={forward} href={back} aria-describedby="sheet-text" className="btn max-sm:w-full">Continuar</a>
+            ) : (
+              <>
+                {errors >= HINT_AFTER && <button type="button" className="btn" onClick={() => setHint(!hint)}>{hint ? 'Fechar dica' : 'Dica'}</button>}
+                {errors >= SKIP_AFTER && <a href={back} className="btn btn-quiet" onClick={onSkip}>Pular</a>}
+              </>
+            )}
+          </div>
+          {/* The live region stays; only what is inside changes, so screen readers read every message. */}
+          <p id="sheet-text" aria-live="polite" className="min-w-0 flex-1 text-lg leading-snug font-medium">
+            <span key={`${mood}${message.count}`} className="sheet-text">
+              {heading && <strong className="sheet-title">{heading}</strong>}
+              {text}
+            </span>
           </p>
-          {solved ? (
-            <a href={back} className="btn btn-main max-sm:w-full">Continuar</a>
-          ) : (
-            <>
-              {errors >= HINT_AFTER && <button type="button" className="btn btn-main" onClick={() => setHint(!hint)}>{hint ? 'Fechar dica' : 'Dica'}</button>}
-              {errors >= SKIP_AFTER && <a href={back} className="btn btn-quiet" onClick={onSkip}>Pular</a>}
-            </>
-          )}
         </div>
       </div>
     </main>
