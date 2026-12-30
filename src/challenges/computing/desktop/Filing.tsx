@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useDrag } from '../../../drag/useDrag'
 import { FOLDER_NAMES, KINDS, mismatch, opens, type FileItem, type Kind } from '../files'
 import { FileArt, FolderArt } from './art'
@@ -7,9 +7,18 @@ import { FolderWindow, ProgramWindow } from './ProgramWindow'
 type Props = { files: FileItem[]; filed: string[]; onFiled(id: string): void; onError(message: string): void }
 type Open = { folder: Kind; wrong?: FileItem }
 
+const FAILURE_SHOWN_MS = 2500
+
 /** Loose files and the four folders they belong to. */
 export function Filing({ files, filed, onFiled, onError }: Props) {
   const [open, setOpen] = useState<Open | null>(null)
+  // The failed program closes itself, because on a phone it covers the files.
+  useEffect(() => {
+    if (!open?.wrong) return
+    const timer = setTimeout(() => setOpen(null), FAILURE_SHOWN_MS)
+    return () => clearTimeout(timer)
+  }, [open])
+
   const drag = useDrag((id, target) => {
     const file = files.find((f) => f.id === id)
     const folder = KINDS.find((k) => k === target)

@@ -58,7 +58,7 @@ export function ScamChallenge({ onError, say, onSolved }: ChallengeProps) {
           <div className="grid gap-1 p-2 sm:px-3">
             {sticker('hello')}
             {sticker('hurry')}
-            {sticker('link', 'text-mat underline')}
+            {sticker('link', 'text-[#1f5fae] underline')}
             {sticker('password')}
             {sticker('bye')}
           </div>

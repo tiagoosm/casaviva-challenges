@@ -13,26 +13,27 @@ The project brief decides what each challenge teaches. This document only decide
 
 ## Visual system
 
-The ground is the blue antistatic mat found on electronics benches.
+The ground is graphite, close to black but never pure black. Objects are lit like product photos, so they carry the colour and the page stays quiet.
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `mat` | `#3467A6` | home ground, shell |
-| `ink` | `#14233A` | text, outlines |
-| `sheet` | `#F4F7FB` | windows, panels |
-| `wire` | `#FFC530` | the single action accent, selected piece, live signal |
-| `stop` | `#D93A32` | real red objects only (LED, red wire), never "you are wrong" |
-| `go` | `#1B8F61` | real green objects, finished state |
+| `mat` | `#16181B` | page ground |
+| `mat-edge` | `#282C32` | dividers, quiet buttons |
+| `ink` | `#14233A` | text on light windows |
+| `sheet` | `#F4F7FB` | windows inside the drawn computer |
+| `wire` | `#EE7202` | the single action accent, taken from the cas@viva logo |
+| `go` | `#45D394` | points gained |
 
+- **Logo:** `src/assets/logo.png`, cut from the supplied file. The white background is gone and the orange square is untouched. The blue lettering became white, because the original blue on graphite has a contrast of only 2.2:1.
 - **Type:** Atkinson Hyperlegible Next, with Atkinson Hyperlegible Mono for code, file names and passwords. It was drawn to keep `0/O` and `1/l/I` apart, which matters in `foto.jpg.exe` and in passwords. Font files are bundled into the HTML, with no network request. Fallback: `system-ui`.
 - **Shape:** each drawn object keeps its real corners. Shell controls use an 8px radius.
-- **Motion:** CSS only, `transform` and `opacity`. Press 140ms, snap into place 180ms, window open 200ms from its icon, `cubic-bezier(0.23, 1, 0.32, 1)`. Only demonstrations (current flowing, robot walking) run longer. `prefers-reduced-motion` keeps fades and drops movement.
-- **Brand:** "Inatel cas@viva" is plain text, in a slot that accepts the official logo file later.
+- **Motion:** `transform` and `opacity` in the interface. Press 140ms, snap into place 180ms, window open 200ms, `cubic-bezier(0.23, 1, 0.32, 1)`. Only demonstrations (current flowing, robot walking) run longer. `prefers-reduced-motion` keeps fades and drops movement.
 
 ## Home
 
 - *Dropped:* five equal cards with an icon, a title and a progress bar.
-- *Used:* five real objects lie on the mat, all switched off: a computer, a safe, an Arduino, a small robot on its track, a browser window. Each has five parts of its own that switch on as challenges are finished (desktop icons, safe bolts, board LEDs, track tiles, browser tabs). The object is the progress indicator, with "3 de 5" written beside it. Objects differ in size and sit off-grid on a computer. On a phone they stack in one column.
+- *Used:* five 3D objects made in code with three.js: a computer, a safe, an Arduino, a robot on its track, a browser window. Each has five parts that switch on as challenges are finished (desktop icons, safe lamps, board LEDs, track tiles, browser tabs). With all five done, the safe opens. The object is the progress indicator, with "3 de 5" written beside it. It turns towards the pointer.
+- **Weak machines:** one renderer serves all five objects, and it only draws while something moves. If frames are slow the objects stay still. Without WebGL the page shows flat drawings instead.
 
 ## Category 1: Informática
 

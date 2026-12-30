@@ -34,7 +34,7 @@ export function CleanupChallenge({ onError, say, onSolved }: ChallengeProps) {
       type="button"
       onClick={() => setOpen(open === id ? null : id)}
       aria-expanded={open === id}
-      className="press relative flex min-h-11 items-center gap-1 rounded-lg px-1 font-bold whitespace-nowrap sm:gap-2 sm:px-2 aria-expanded:bg-mat [&>svg]:size-9"
+      className="press relative flex min-h-11 items-center gap-1 rounded-lg px-1 font-bold whitespace-nowrap sm:gap-2 sm:px-2 aria-expanded:bg-[#33445c] [&>svg]:size-9"
     >
       <Icon />
       {label}

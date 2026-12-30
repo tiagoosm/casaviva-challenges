@@ -33,7 +33,7 @@ export function ChallengeShell({ challenge, back, next, onFinish, onSkip }: Prop
       <div className="flex min-h-[430px] flex-1 px-1.5 sm:px-6">
         <challenge.Component onError={fail} say={setMessage} onSolved={solve} />
       </div>
-      <div className={`sticky bottom-0 z-30 mt-2 flex min-h-[72px] flex-wrap items-center gap-x-4 gap-y-2 px-3 py-2 sm:px-6 ${solved ? 'bg-sheet' : 'bg-mat-edge text-white'}`}>
+      <div className="sticky bottom-0 z-30 mt-2 flex min-h-[72px] flex-wrap items-center gap-x-4 gap-y-2 px-3 py-2 sm:px-6 border-t border-mat-edge bg-mat text-white">
         <p aria-live="polite" className="min-w-0 flex-1 basis-56 leading-snug sm:text-lg">
           {solved ? challenge.explanation : hint ? <><strong>Dica:</strong> {challenge.hint}</> : message}
         </p>

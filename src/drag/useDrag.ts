@@ -9,6 +9,7 @@ function makeGhost(el: HTMLElement) {
   const box = el.getBoundingClientRect()
   const ghost = el.cloneNode(true) as HTMLElement
   ghost.classList.add('drag-ghost')
+  ghost.removeAttribute('data-piece')
   ghost.setAttribute('aria-hidden', 'true')
   Object.assign(ghost.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, height: `${box.height}px` })
   document.body.append(ghost)
@@ -20,7 +21,18 @@ export function useDrag(onDrop: (piece: string, target: string) => void, only?: 
   const live = useRef(IDLE)
   const ghost = useRef<HTMLElement | null>(null)
 
-  useEffect(() => () => ghost.current?.remove(), [])
+  useEffect(() => {
+    // Chrome reads a quick release as a scroll fling and swallows the next tap to stop it.
+    // Cancelling the move prevents that. React listens passively, so this must be a native listener.
+    const noFling = (e: TouchEvent) => {
+      if ((e.target as Element).closest('[data-piece], [role="slider"]')) e.preventDefault()
+    }
+    document.addEventListener('touchmove', noFling, { passive: false })
+    return () => {
+      document.removeEventListener('touchmove', noFling)
+      ghost.current?.remove()
+    }
+  }, [])
 
   function send(event: DragEvent) {
     const next = step(live.current, event, only)

@@ -28,7 +28,7 @@ export function mismatch(folder: Kind, file: Kind): string {
     case 'music':
       return `O tocador de música não toca ${name}.`
     case 'text':
-      return `O programa de texto abriu ${name} e só saíram letras embaralhadas.`
+      return `O programa de texto tentou abrir ${file === 'video' ? 'o' : 'a'} ${name} e só saíram letras embaralhadas.`
     case 'video':
       return `O programa de vídeo não passa ${name}.`
   }

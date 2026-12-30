@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import logo from '../assets/logo.png'
 import { secondsLeft, total, type Progress } from '../progress/progress'
 
 function Clock({ progress }: { progress: Progress }) {
@@ -16,9 +17,10 @@ function Clock({ progress }: { progress: Progress }) {
 
 export function TopBar({ progress }: { progress: Progress }) {
   return (
-    <header className="flex min-h-14 items-center gap-5 bg-mat-edge px-3 text-white sm:px-6">
-      {/* Brand slot: replace the text with <img src={logo} alt="Inatel cas@viva" className="h-9" /> when the official file arrives. */}
-      <a href="#/" className="mr-auto flex min-h-11 items-center text-lg font-extrabold">Inatel cas@viva</a>
+    <header className="flex min-h-16 items-center gap-5 border-b border-mat-edge px-3 text-white sm:px-6">
+      <a href="#/" className="mr-auto flex min-h-11 items-center">
+        <img src={logo} alt="Inatel cas@viva" className="h-9 w-auto sm:h-11" />
+      </a>
       <Clock progress={progress} />
       <span className="font-bold whitespace-nowrap">{total(progress)} pontos</span>
     </header>
