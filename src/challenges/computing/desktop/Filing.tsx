@@ -34,20 +34,20 @@ export function Filing({ files, filed, onFiled, onError }: Props) {
   const inside = (folder: Kind) => files.filter((f) => f.kind === folder && filed.includes(f.id))
 
   return (
-    <div className="files flex h-full flex-col justify-between gap-3 p-2 sm:p-4 lg:px-[9%]">
-      <ul className="grid grid-cols-4 gap-y-2 sm:max-w-md sm:gap-x-4 lg:max-w-xl">
+    <div className="files flex h-full flex-col justify-around gap-3 p-2 sm:px-6 sm:py-4">
+      <ul className="mx-auto grid w-full max-w-3xl grid-cols-4 gap-2 sm:gap-x-4 sm:gap-y-3">
         {files.map((f) => (
-          <li key={f.id} className="min-h-[88px]">
+          <li key={f.id} className="min-h-[84px]">
             {!filed.includes(f.id) && (
-              <button type="button" {...drag.piece(f.id)} className="icon w-full">
+              <button type="button" {...drag.piece(f.id)} className="file w-full">
                 <FileArt kind={f.kind} />
-                <span className="icon-name">{f.name}</span>
+                {f.name}
               </button>
             )}
           </li>
         ))}
       </ul>
-      <ul className="grid grid-cols-4 sm:ml-auto sm:w-full sm:max-w-lg sm:gap-x-4 lg:max-w-xl">
+      <ul className="mx-auto grid w-full max-w-3xl grid-cols-4 gap-1 sm:gap-x-4">
         {KINDS.map((kind) => {
           const target = drag.target(kind)
           return (

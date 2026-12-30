@@ -1,23 +1,31 @@
 import { expect, test } from 'vitest'
-import { doneCount, EMPTY, finish, parse, pointsFor, secondsLeft, skip, total } from './progress'
+import { doneCount, EMPTY, finish, nextStep, parse, secondsLeft, skip } from './progress'
 
-test('points drop with errors and stop at 60', () => {
-  expect([0, 1, 2, 7].map(pointsFor)).toEqual([100, 80, 60, 60])
+const ids = ['a', 'b', 'c']
+
+test('finishing marks a challenge as done', () => {
+  expect(doneCount(finish(EMPTY, 'a'), ids)).toBe(1)
 })
-test('replaying a finished challenge never lowers the score', () => {
-  expect(total(finish(finish(EMPTY, 'a', 0), 'a', 3))).toBe(100)
-  expect(total(finish(finish(EMPTY, 'a', 3), 'a', 0))).toBe(100)
-})
-test('a skipped challenge gives nothing until it is replayed', () => {
-  expect(total(skip(EMPTY, 'a'))).toBe(0)
-  expect(doneCount(skip(EMPTY, 'a'), ['a'])).toBe(0)
-  expect(total(finish(skip(EMPTY, 'a'), 'a', 1))).toBe(80)
+test('a skipped challenge is not done until it is replayed', () => {
+  expect(doneCount(skip(EMPTY, 'a'), ids)).toBe(0)
+  expect(doneCount(finish(skip(EMPTY, 'a'), 'a'), ids)).toBe(1)
 })
 test('skipping does not undo a finished challenge', () => {
-  expect(skip(finish(EMPTY, 'a', 0), 'a').results.a.status).toBe('done')
+  expect(skip(finish(EMPTY, 'a'), 'a').results.a).toBe('done')
 })
 test('doneCount only looks at the given challenges', () => {
-  expect(doneCount(finish(finish(EMPTY, 'a', 0), 'z', 0), ['a', 'b'])).toBe(1)
+  expect(doneCount(finish(finish(EMPTY, 'a'), 'z'), ids)).toBe(1)
+})
+test('the trail points at the first challenge not tried yet', () => {
+  expect(nextStep(EMPTY, ids)).toBe(0)
+  expect(nextStep(finish(EMPTY, 'a'), ids)).toBe(1)
+  expect(nextStep(finish(EMPTY, 'b'), ids)).toBe(0)
+  expect(nextStep(skip(EMPTY, 'a'), ids)).toBe(1)
+})
+test('with nothing new left, the trail goes back to what was skipped', () => {
+  const p = finish(finish(skip(EMPTY, 'a'), 'b'), 'c')
+  expect(nextStep(p, ids)).toBe(0)
+  expect(nextStep(finish(p, 'a'), ids)).toBe(-1)
 })
 test('the clock counts down from 55 minutes and stops at zero', () => {
   expect(secondsLeft(EMPTY, 5)).toBe(3300)
@@ -25,11 +33,11 @@ test('the clock counts down from 55 minutes and stops at zero', () => {
   expect(secondsLeft({ ...EMPTY, startedAt: 0 }, 9e9)).toBe(0)
   expect(secondsLeft({ ...EMPTY, startedAt: 10_000 }, 0)).toBe(3300)
 })
-test('broken or missing storage starts clean', () => {
-  for (const raw of [null, '', '{bad', 'null', '5', '{"results":5}', '{"results":{"a":{"points":"x"}}}'])
+test('broken, missing or older storage starts clean', () => {
+  for (const raw of [null, '', '{bad', 'null', '5', '{"results":5}', '{"results":{"a":{"points":80,"status":"done"}}}'])
     expect(parse(raw)).toEqual(EMPTY)
 })
 test('saved progress comes back', () => {
-  const saved = { ...finish(EMPTY, 'a', 0), startedAt: 7 }
+  const saved = { ...finish(EMPTY, 'a'), startedAt: 7 }
   expect(parse(JSON.stringify(saved))).toEqual(saved)
 })

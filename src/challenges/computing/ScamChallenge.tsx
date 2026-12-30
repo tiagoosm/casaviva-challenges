@@ -5,7 +5,7 @@ import { allFound, PARTS, SIGNS, type Part } from './scam'
 
 const part = (id: string) => PARTS.find((p) => p.id === id)!
 
-export function ScamChallenge({ onError, say, onSolved }: ChallengeProps) {
+export function ScamChallenge({ onError, say, onProgress, onSolved }: ChallengeProps) {
   const [found, setFound] = useState<string[]>([])
   const [nudged, setNudged] = useState({ id: '', times: 0 })
 
@@ -18,6 +18,7 @@ export function ScamChallenge({ onError, say, onSolved }: ChallengeProps) {
     }
     const next = [...found, p.id]
     setFound(next)
+    onProgress(next.length / SIGNS.length)
     say(p.why)
     if (allFound(next)) onSolved()
   }
@@ -58,7 +59,7 @@ export function ScamChallenge({ onError, say, onSolved }: ChallengeProps) {
           <div className="grid gap-1 p-2 sm:px-3">
             {sticker('hello')}
             {sticker('hurry')}
-            {sticker('link', 'text-[#1f5fae] underline')}
+            {sticker('link', 'text-[#1b6db0] underline')}
             {sticker('password')}
             {sticker('bye')}
           </div>

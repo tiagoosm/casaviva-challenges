@@ -1,24 +1,21 @@
-export type Result = { points: number; status: 'done' | 'skipped' }
-export type Progress = { results: Record<string, Result>; startedAt: number | null }
+export type Status = 'done' | 'skipped'
+export type Progress = { results: Record<string, Status>; startedAt: number | null }
 
 export const EMPTY: Progress = { results: {}, startedAt: null }
 export const TOTAL_SECONDS = 55 * 60
 
-export const pointsFor = (errors: number) => (errors === 0 ? 100 : errors === 1 ? 80 : 60)
+export const finish = (p: Progress, id: string): Progress => ({ ...p, results: { ...p.results, [id]: 'done' } })
 
-export function finish(p: Progress, id: string, errors: number): Progress {
-  const points = Math.max(pointsFor(errors), p.results[id]?.points ?? 0)
-  return { ...p, results: { ...p.results, [id]: { points, status: 'done' } } }
+export const skip = (p: Progress, id: string): Progress =>
+  p.results[id] ? p : { ...p, results: { ...p.results, [id]: 'skipped' } }
+
+export const doneCount = (p: Progress, ids: string[]) => ids.filter((id) => p.results[id] === 'done').length
+
+/** Where the trail points: the first challenge not tried, then the first one skipped, or -1 when all are done. */
+export function nextStep(p: Progress, ids: string[]): number {
+  const fresh = ids.findIndex((id) => !p.results[id])
+  return fresh >= 0 ? fresh : ids.findIndex((id) => p.results[id] !== 'done')
 }
-
-export function skip(p: Progress, id: string): Progress {
-  if (p.results[id]) return p
-  return { ...p, results: { ...p.results, [id]: { points: 0, status: 'skipped' } } }
-}
-
-export const total = (p: Progress) => Object.values(p.results).reduce((sum, r) => sum + r.points, 0)
-
-export const doneCount = (p: Progress, ids: string[]) => ids.filter((id) => p.results[id]?.status === 'done').length
 
 export function secondsLeft(p: Progress, now: number): number {
   if (p.startedAt === null) return TOTAL_SECONDS
@@ -27,15 +24,12 @@ export function secondsLeft(p: Progress, now: number): number {
   return Math.max(0, TOTAL_SECONDS - elapsed)
 }
 
-const isResult = (r: unknown): r is Result => {
-  const { points, status } = (r ?? {}) as Partial<Result>
-  return typeof points === 'number' && (status === 'done' || status === 'skipped')
-}
+const isStatus = (s: unknown): s is Status => s === 'done' || s === 'skipped'
 
 export function parse(raw: string | null): Progress {
   try {
     const { results, startedAt } = JSON.parse(raw ?? '') as Partial<Progress>
-    if (typeof results !== 'object' || results === null || !Object.values(results).every(isResult)) return EMPTY
+    if (typeof results !== 'object' || results === null || !Object.values(results).every(isStatus)) return EMPTY
     return { results, startedAt: typeof startedAt === 'number' ? startedAt : null }
   } catch {
     return EMPTY

@@ -13,27 +13,32 @@ The project brief decides what each challenge teaches. This document only decide
 
 ## Visual system
 
-The ground is graphite, close to black but never pure black. Objects are lit like product photos, so they carry the colour and the page stays quiet.
+Playful and chunky, in the spirit of learning apps such as Duolingo, on dark blue-grey. Things that can be pressed have a thick edge underneath and sink onto it.
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `mat` | `#16181B` | page ground |
-| `mat-edge` | `#282C32` | dividers, quiet buttons |
-| `ink` | `#14233A` | text on light windows |
-| `sheet` | `#F4F7FB` | windows inside the drawn computer |
-| `wire` | `#EE7202` | the single action accent, taken from the cas@viva logo |
-| `go` | `#45D394` | points gained |
+| `ground` | `#1C2430` | page |
+| `side` | `#222B38` | card column on large screens |
+| `panel`, `panel-up` | `#28323F`, `#364252` | cards, pending stops, tracks |
+| `mut` | `#A9B6C4` | secondary text |
+| `wire` | `#FFC53D` | folders, piece in hand, focus ring |
 
-- **Logo:** `src/assets/logo.png`, cut from the supplied file. The white background is gone and the orange square is untouched. The blue lettering became white, because the original blue on graphite has a contrast of only 2.2:1.
-- **Type:** Atkinson Hyperlegible Next, with Atkinson Hyperlegible Mono for code, file names and passwords. It was drawn to keep `0/O` and `1/l/I` apart, which matters in `foto.jpg.exe` and in passwords. Font files are bundled into the HTML, with no network request. Fallback: `system-ui`.
-- **Shape:** each drawn object keeps its real corners. Shell controls use an 8px radius.
-- **Motion:** `transform` and `opacity` in the interface. Press 140ms, snap into place 180ms, window open 200ms, `cubic-bezier(0.23, 1, 0.32, 1)`. Only demonstrations (current flowing, robot walking) run longer. `prefers-reduced-motion` keeps fades and drops movement.
+Each category owns one colour, with a darker one for its edge: Informática `#2F9BF0`, Eletrônica `#F2A71B`, Robótica `#2FBF8A`, Python `#F0654F`, Web `#D873C4`.
+
+- **Logo:** `src/assets/logo.png`, cut from the supplied file. The white background is gone and the orange square is untouched. The blue lettering became white, because the original blue on a dark ground has too little contrast.
+- **Type:** Baloo 2, with Atkinson Hyperlegible Mono for code, file names and passwords, because it keeps `0/O` and `1/l/I` apart. Font files are bundled into the HTML.
+- **Icons:** Phosphor, filled, bundled as SVG.
+- **Motion:** `transform` and `opacity`. Press 100ms, answer sheet 280ms, `cubic-bezier(0.23, 1, 0.32, 1)`. `prefers-reduced-motion` drops movement.
 
 ## Home
 
-- *Dropped:* five equal cards with an icon, a title and a progress bar.
-- *Used:* five 3D objects made in code with three.js: a computer, a safe, an Arduino, a robot on its track, a browser window. Each has five parts that switch on as challenges are finished (desktop icons, safe lamps, board LEDs, track tiles, browser tabs). With all five done, the safe opens. The object is the progress indicator, with "3 de 5" written beside it. It turns towards the pointer.
-- **Weak machines:** one renderer serves all five objects, and it only draws while something moves. If frames are slow the objects stay still. Without WebGL the page shows flat drawings instead.
+Five cards with text only: the category name and "3 de 5". Large screens show the cards and the trail of the chosen category side by side. Small screens show the cards first and the trail on its own screen.
+
+The trail is a cable with five stops. Finished stretches light up, and the next challenge has a ring and a label. It suggests an order without locking anything: every ready challenge can be opened.
+
+## Challenge screen
+
+A way out, a bar that fills as the challenge gets done, the clock, one command, the scene, and a sheet at the bottom. The sheet turns amber when something goes wrong and green when it is solved, with the explanation and "Continuar".
 
 ## Category 1: Informática
 
@@ -49,7 +54,7 @@ The ground is graphite, close to black but never pure black. Objects are lit lik
 
 ## Category 2: Eletrônica
 
-*Dropped:* textbook gate symbols and a truth table. *Used:* chips with a transparent lid. Inside E, two bridges sit one after the other. Inside OU, they sit side by side. Inside NÃO, a spring holds the bridge closed until a signal pushes it open. The student sees why the gate behaves that way.
+*Dropped:* textbook gate symbols and a truth table. *Used:* flat drawings of the gates, with the inside visible. Inside E, two bridges sit one after the other. Inside OU, they sit side by side. Inside NÃO, a spring holds the bridge closed until a signal pushes it open. The student sees why the gate behaves that way.
 
 | # | Dropped | Used | When it goes wrong |
 | --- | --- | --- | --- |
@@ -102,7 +107,7 @@ The card title is the only free typing in the project. It is limited to 40 chara
 ## Rules shared by every challenge
 
 - Hint after 2 errors, "Pular" after 3.
-- 100 points on the first try, 80 after one error, 60 after two or more. A skipped challenge gives 0 and can be replayed. The best result is kept. Maximum: 2500.
+- There are no points. Progress is the number of finished challenges per category. A skipped challenge does not count and can be replayed.
 - The 55-minute clock starts when the first challenge opens, survives a reload, and stays at 00:00 without blocking anything.
 - Monitor mode (delivery 3) opens by holding the cas@viva name for 3 seconds. It is discreet, not secure: a static file cannot keep a secret.
 

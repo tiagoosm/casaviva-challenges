@@ -12,7 +12,7 @@ Hands-on technology challenges for the Inatel cas@viva school activity. The audi
 
 ## Technology
 
-React, TypeScript, Vite, Tailwind CSS, three.js (home screen objects) and Vitest. There is no backend. `vite-plugin-singlefile` puts scripts, styles, fonts and images into one HTML file.
+React, TypeScript, Vite, Tailwind CSS and Vitest. There is no backend. `vite-plugin-singlefile` puts scripts, styles, fonts and images into one HTML file.
 
 ## Run, test and build
 
@@ -36,12 +36,11 @@ Tailwind CSS officially supports Chrome 111, Safari 16.4 and Firefox 128 onwards
 ```
 src/
   App.tsx              screen switching, by the address after #
-  progress/            points, clock and storage
+  progress/            finished challenges, clock and storage
   drag/                moving pieces by drag, by tap and by keyboard
-  shell/               top bar, hint, skip, explanation
-  home/                home screen
-    three/             3D objects and the renderer they share
-    objects.tsx        flat drawings used without WebGL
+  shell/               challenge screen: progress bar, clock, hint, skip, explanation
+  home/                category cards and the trail
+  ui/                  icons
   challenges/
     registry.ts        every category, title, command, hint and explanation
     computing/         category 1: one component and one rules file per challenge
@@ -49,6 +48,8 @@ src/
 docs/                  design and plans
 scripts/               offline check for the build
 ```
+
+Fonts: Baloo 2 and Atkinson Hyperlegible Mono (SIL OFL). Icons: Phosphor (MIT).
 
 Rules are separate from the interface and have tests beside them (`*.test.ts`).
 

@@ -11,7 +11,7 @@ import { PasswordPanel } from './PasswordPanel'
 
 const ATTACHMENTS = ['convite.pdf', 'boleto.pdf.exe']
 
-export function CleanupChallenge({ onError, say, onSolved }: ChallengeProps) {
+export function CleanupChallenge({ onError, say, onProgress, onSolved }: ChallengeProps) {
   const [state, setState] = useState<Cleanup>(START)
   const [open, setOpen] = useState<'mail' | 'password' | null>(null)
   // The password on trial only counts after it survives the test.
@@ -20,6 +20,7 @@ export function CleanupChallenge({ onError, say, onSolved }: ChallengeProps) {
   function update(change: Partial<Cleanup>, message: string) {
     const next = { ...state, ...change }
     setState(next)
+    onProgress(solvedCount(next) / 3)
     if (solvedCount(next) > solvedCount(state)) say(message)
     if (solvedCount(next) === 3) onSolved()
   }
@@ -34,11 +35,11 @@ export function CleanupChallenge({ onError, say, onSolved }: ChallengeProps) {
       type="button"
       onClick={() => setOpen(open === id ? null : id)}
       aria-expanded={open === id}
-      className="press relative flex min-h-11 items-center gap-1 rounded-lg px-1 font-bold whitespace-nowrap sm:gap-2 sm:px-2 aria-expanded:bg-[#33445c] [&>svg]:size-9"
+      className="press relative flex min-h-11 items-center gap-1 rounded-lg px-1 font-bold whitespace-nowrap sm:gap-2 sm:px-2 aria-expanded:bg-[#3b4b60] [&>svg]:size-8 sm:[&>svg]:size-9"
     >
       <Icon />
       {label}
-      {pending && <span className="absolute -top-0.5 left-8 grid size-5 place-items-center rounded-full bg-wire text-sm text-ink" aria-label="tem problema">!</span>}
+      {pending && <span className="absolute -top-1 -left-1 grid size-5 place-items-center rounded-full bg-wire text-sm text-ink" aria-label="tem problema">!</span>}
     </button>
   )
 
@@ -54,12 +55,15 @@ export function CleanupChallenge({ onError, say, onSolved }: ChallengeProps) {
         </>
       }
     >
-      <Filing
-        files={CLEANUP_FILES}
-        filed={state.filed}
-        onError={onError}
-        onFiled={(id) => update({ filed: [...state.filed, id] }, 'Arquivos no lugar.')}
-      />
+      {/* The password window is tall, so it takes the place of the files instead of covering them. */}
+      {open !== 'password' && (
+        <Filing
+          files={CLEANUP_FILES}
+          filed={state.filed}
+          onError={onError}
+          onFiled={(id) => update({ filed: [...state.filed, id] }, 'Arquivos no lugar.')}
+        />
+      )}
       {open === 'mail' && (
         <Window title="E-mail" onClose={() => setOpen(null)} className="absolute inset-x-2 top-2 z-10 mx-auto max-w-lg">
           <div className="p-4">
@@ -79,13 +83,15 @@ export function CleanupChallenge({ onError, say, onSolved }: ChallengeProps) {
         </Window>
       )}
       {open === 'password' && (
-        <Window title="Trocar senha" onClose={() => setOpen(null)} className="absolute inset-x-2 top-2 z-10 mx-auto max-w-2xl">
+        <div className="p-2 pb-4">
+          <Window title="Trocar senha" onClose={() => setOpen(null)} className="mx-auto max-w-2xl">
           <PasswordPanel
             value={draft}
             onChange={setDraft}
             onTested={(level) => (level === 'centuries' ? update({ password: draft }, 'Senha forte no lugar da fraca.') : onError(weakness(draft)))}
           />
         </Window>
+        </div>
       )}
     </Desktop>
   )
