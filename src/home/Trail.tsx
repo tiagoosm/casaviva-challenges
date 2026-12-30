@@ -1,4 +1,4 @@
-import { isPlayable, type Category } from '../challenges/types'
+import type { Category } from '../challenges/types'
 import { nextStep, type Progress } from '../progress/progress'
 import { Icon } from '../ui/Icon'
 
@@ -21,7 +21,7 @@ function cable(x: number[], from: number, to: number) {
 export function Trail({ category, progress, narrow }: { category: Category; progress: Progress; narrow: boolean }) {
   const { width, x, side } = narrow ? NARROW : WIDE
   const { steps } = category
-  const next = steps.some(isPlayable) ? nextStep(progress, steps.map((s) => s.id)) : -1
+  const next = nextStep(progress, steps.map((s) => s.id))
   return (
     <div className="relative m-auto shrink-0" style={{ width, height: TOP + GAP * 4 + 62 }}>
       <svg className="absolute inset-0 size-full" fill="none" strokeLinecap="round" strokeWidth="20" aria-hidden="true">
@@ -51,7 +51,7 @@ export function Trail({ category, progress, narrow }: { category: Category; prog
               {done && <span className="sr-only">, feito</span>}
             </>
           )
-          return <li key={step.id}>{isPlayable(step) ? <a href={`#/${category.id}/${i + 1}`} {...look}>{inside}</a> : <span {...look} data-state="soon">{inside}</span>}</li>
+          return <li key={step.id}><a href={`#/${category.id}/${i + 1}`} {...look}>{inside}</a></li>
         })}
       </ol>
     </div>

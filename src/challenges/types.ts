@@ -12,9 +12,10 @@ export type ChallengeProps = {
   onStage(stage: { command: string; hint: string }): void
   onSolved(): void
 }
-/** A stop on the trail. Without a component it is still being built. */
-export type Step = { id: string; title: string; icon: IconName }
-export type Challenge = Step & {
+export type Challenge = {
+  id: string
+  title: string
+  icon: IconName
   command: string
   hint: string
   /** Two or three words shown when it is solved, above the explanation. */
@@ -22,6 +23,4 @@ export type Challenge = Step & {
   explanation: string
   Component: ComponentType<ChallengeProps>
 }
-export type Category = { id: string; title: string; steps: (Step | Challenge)[] }
-
-export const isPlayable = (step: Step | Challenge): step is Challenge => 'Component' in step
+export type Category = { id: string; title: string; steps: Challenge[] }

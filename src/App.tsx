@@ -1,6 +1,5 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { CATEGORIES } from './challenges/registry'
-import { isPlayable } from './challenges/types'
 import { Home } from './home/Home'
 import { useProgress } from './progress/useProgress'
 import { ChallengeShell } from './shell/ChallengeShell'
@@ -17,8 +16,7 @@ export function App() {
   const game = useProgress()
   const [, categoryId, number] = hash.split('/')
   const category = CATEGORIES.find((c) => c.id === categoryId)
-  const step = category?.steps[Number(number) - 1]
-  const challenge = step && isPlayable(step) ? step : undefined
+  const challenge = category?.steps[Number(number) - 1]
   const { start } = game
 
   useEffect(() => {

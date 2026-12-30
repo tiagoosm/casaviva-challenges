@@ -80,7 +80,6 @@
   a.node:active { transform: translateY(9px); box-shadow: none; }
   .node[data-state='done'], .node[data-state='next'] { background: var(--c); color: #fff; box-shadow: 0 9px 0 var(--cd); }
   .node[data-state='next']::before { content: ''; position: absolute; inset: -13px -13px -22px; border: 7px solid var(--c); border-radius: 50%; opacity: 0.35; }
-  .node[data-state='soon'] { background: #2d3745; color: #718093; }
   .node-name { position: absolute; top: 50%; transform: translateY(-46%); color: var(--color-mut); font-size: 21px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
   [data-side='r'] .node-name { left: 114px; }
   [data-side='l'] .node-name { right: 114px; }

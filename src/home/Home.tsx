@@ -1,7 +1,7 @@
 import { useRef, useSyncExternalStore, type ReactNode } from 'react'
 import logo from '../assets/logo.png'
 import { CATEGORIES } from '../challenges/registry'
-import { isPlayable, type Category } from '../challenges/types'
+import type { Category } from '../challenges/types'
 import { doneCount, type Progress } from '../progress/progress'
 import { useScreenTitle } from '../shell/useScreenTitle'
 import { Icon } from '../ui/Icon'
@@ -24,17 +24,14 @@ export function Home({ chosen, progress, clock, onReset }: Props) {
   const keep = useRef<HTMLButtonElement>(null)
   const category = chosen ?? CATEGORIES[0]
   const look = `look-${CATEGORIES.indexOf(category)}`
-  const ready = category.steps.some(isPlayable)
 
   const trail = (
     <section className={`flex min-w-0 flex-1 flex-col ${look}`} aria-label={`Desafios de ${category.title}`}>
       <div className="flex min-h-14 items-center gap-2 px-3 pt-2 sm:px-8">
         {!isWide && <a href="#/" aria-label="Voltar" className="press grid size-11 place-items-center"><Icon name="caret-left" className="w-7" /></a>}
         {!isWide && <h1 ref={title} tabIndex={-1} className="text-[27px] leading-none font-extrabold">{category.title}</h1>}
-        {!ready && <p className="font-bold text-mut max-lg:hidden">Estes desafios ainda estão sendo feitos.</p>}
         <span className="ml-auto">{clock}</span>
       </div>
-      {!ready && !isWide && <p className="px-5 font-bold text-mut">Estes desafios ainda estão sendo feitos.</p>}
       <Trail key={category.id} category={category} progress={progress} narrow={!isWide} />
     </section>
   )
@@ -53,7 +50,7 @@ export function Home({ chosen, progress, clock, onReset }: Props) {
             <li key={c.id} className={`flex min-h-16 flex-1 lg:max-h-28 look-${i}`}>
               <a href={`#/${c.id}`} className="card" aria-current={isWide ? c === category : undefined} data-lit={!isWide || c === category || undefined}>
                 {c.title}
-                <span className="card-count">{c.steps.some(isPlayable) ? `${doneCount(progress, c.steps.map((s) => s.id))} de 5` : 'Em breve'}</span>
+                <span className="card-count">{doneCount(progress, c.steps.map((s) => s.id))} de 5</span>
               </a>
             </li>
           ))}
