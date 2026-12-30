@@ -16,7 +16,6 @@
   --color-*: initial;
   --color-white: #ffffff;
   --color-ground: #1c2430;
-  --color-side: #222b38;
   --color-panel: #28323f;
   --color-panel-up: #364252;
   --color-mut: #a9b6c4;
@@ -63,11 +62,9 @@
 
   .card {
     @apply flex w-full items-center justify-between rounded-[20px] px-6 pt-1 text-[28px] leading-none font-extrabold;
-    background: var(--color-panel); box-shadow: 0 6px 0 #161d27;
+    background: var(--c); color: #10161e; box-shadow: 0 6px 0 var(--cd);
   }
-  .card-count { font-size: 19px; font-weight: 700; color: var(--color-mut); }
-  .card[data-lit] { background: var(--c); color: #10161e; box-shadow: 0 6px 0 var(--cd); }
-  .card[data-lit] .card-count { color: inherit; }
+  .card-count { font-size: 19px; font-weight: 700; }
   .card:active { transform: translateY(6px); box-shadow: none; }
 
   /* ---- trail ---- */
@@ -170,7 +167,7 @@
   .mark-box > svg { width: 18px; height: 18px; }
   .mark[aria-pressed='true'] .mark-box { border-color: var(--c); background: var(--c); color: #10161e; }
 
-  @media (hover: hover) and (pointer: fine) { .icon:hover { background-color: rgb(255 255 255 / 0.16); } .card:not([data-lit]):hover { background: var(--color-panel-up); } a.node:hover, .btn:hover { filter: brightness(1.07); } }
+  @media (hover: hover) and (pointer: fine) { .icon:hover { background-color: rgb(255 255 255 / 0.16); } .card:hover, a.node:hover, .btn:hover { filter: brightness(1.07); } }
 
   .stub { padding: 14px 4px; background: #fff; box-shadow: 0 5px 0 #b9cfe4; }
   .icon.stub:hover { background-color: #fff; }

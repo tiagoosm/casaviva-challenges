@@ -24,7 +24,6 @@ export function useProgress() {
 
   return {
     progress,
-    start: useCallback(() => setProgress((p) => (p.startedAt === null ? { ...p, startedAt: Date.now() } : p)), []),
     finish: useCallback((id: string) => setProgress((p) => finish(p, id)), []),
     skip: useCallback((id: string) => setProgress((p) => skip(p, id)), []),
     mark: useCallback((ids: string[], done: boolean) => setProgress((p) => mark(p, ids, done)), []),

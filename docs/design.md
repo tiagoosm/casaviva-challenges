@@ -1,6 +1,6 @@
 # Design
 
-Reading this as: a hands-on lab for 13-year-olds who have never studied technology, played alone in about 55 minutes on school computers and cheap phones. Dials: variance 7, motion 6, density 5.
+Reading this as: a hands-on lab for 13-year-olds who have never studied technology, played alone on school computers and cheap phones. Dials: variance 7, motion 6, density 5.
 
 The project brief decides what each challenge teaches. This document only decides how it looks and feels. For every category it records the first common idea, why it was dropped, and what replaces it.
 
@@ -18,7 +18,6 @@ Playful and chunky, in the spirit of learning apps such as Duolingo, on dark blu
 | Token | Hex | Use |
 | --- | --- | --- |
 | `ground` | `#1C2430` | page |
-| `side` | `#222B38` | card column on large screens |
 | `panel`, `panel-up` | `#28323F`, `#364252` | cards, pending stops, tracks |
 | `mut` | `#A9B6C4` | secondary text |
 | `wire` | `#FFC53D` | folders, piece in hand, focus ring |
@@ -32,13 +31,13 @@ Each category owns one colour, with a darker one for its edge: Informática `#2F
 
 ## Home
 
-Five cards with text only: the category name and "3 de 5". Large screens show the cards and the trail of the chosen category side by side. Small screens show the cards first and the trail on its own screen.
+Only the logo and five cards with text: the category name and "3 de 5". Choosing a card opens the trail of that category on its own screen, on every screen size.
 
 The trail is a cable with five stops. Finished stretches light up, and the next challenge has a ring and a label. It suggests an order without locking anything: every ready challenge can be opened.
 
 ## Challenge screen
 
-A way out, a bar that fills as the challenge gets done, the clock, one command, the scene, and a sheet at the bottom. The sheet turns amber when something goes wrong and green when it is solved, with the explanation and "Continuar".
+A way out, a bar that fills as the challenge gets done, one command, the scene, and a sheet at the bottom. The sheet turns amber when something goes wrong and green when it is solved, with the explanation and "Continuar".
 
 ## Category 1: Informática
 
@@ -112,7 +111,7 @@ The card title is the only free typing in the project. It is limited to 40 chara
 
 - Hint after 2 errors, "Pular" after 3.
 - There are no points. Progress is the number of finished challenges per category. A skipped challenge does not count and can be replayed.
-- The 55-minute clock starts when the first challenge opens, survives a reload, and stays at 00:00 without blocking anything.
+- There is no clock and no time limit.
 - Monitor mode opens by holding the logo for 3 seconds, or at `#/monitor`. It is discreet, not secure: a static file cannot keep a secret.
 
 ## Known constraints

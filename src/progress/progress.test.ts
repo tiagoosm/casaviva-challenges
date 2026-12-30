@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { doneCount, EMPTY, finish, mark, nextStep, parse, secondsLeft, skip } from './progress'
+import { doneCount, EMPTY, finish, mark, nextStep, parse, skip } from './progress'
 
 const ids = ['a', 'b', 'c']
 
@@ -27,23 +27,19 @@ test('with nothing new left, the trail goes back to what was skipped', () => {
   expect(nextStep(p, ids)).toBe(0)
   expect(nextStep(finish(p, 'a'), ids)).toBe(-1)
 })
-test('the clock counts down from 55 minutes and stops at zero', () => {
-  expect(secondsLeft(EMPTY, 5)).toBe(3300)
-  expect(secondsLeft({ ...EMPTY, startedAt: 0 }, 61_000)).toBe(3239)
-  expect(secondsLeft({ ...EMPTY, startedAt: 0 }, 9e9)).toBe(0)
-  expect(secondsLeft({ ...EMPTY, startedAt: 10_000 }, 0)).toBe(3300)
-})
 test('broken, missing or older storage starts clean', () => {
   for (const raw of [null, '', '{bad', 'null', '5', '{"results":5}', '{"results":{"a":{"points":80,"status":"done"}}}'])
     expect(parse(raw)).toEqual(EMPTY)
 })
 test('saved progress comes back', () => {
-  const saved = { ...finish(EMPTY, 'a'), startedAt: 7 }
+  const saved = finish(EMPTY, 'a')
   expect(parse(JSON.stringify(saved))).toEqual(saved)
+})
+test('progress saved when there was still a clock keeps its challenges', () => {
+  expect(parse('{"results":{"a":"done"},"startedAt":7}')).toEqual(finish(EMPTY, 'a'))
 })
 test('a monitor can complete several challenges at once, or clear them, without touching the rest', () => {
   const p = mark(skip(finish(EMPTY, 'z'), 'a'), ids, true)
   expect(doneCount(p, ids)).toBe(3)
   expect(mark(p, ids, false).results).toEqual({ z: 'done' })
-  expect(mark(p, ids, false).startedAt).toBe(p.startedAt)
 })
