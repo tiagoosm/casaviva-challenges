@@ -2,7 +2,7 @@ import { expect, test } from 'vitest'
 import type { Reason } from './circuit'
 import { explain } from './messages'
 
-const REASONS: Reason[] = ['empty-pin', 'other-pin', 'short', 'joined', 'loose', 'missing', 'open', 'no-return', 'wrong-return', 'reversed', 'same-strip', 'skipped', 'wrong-part', 'no-resistor', 'strong', 'weak', 'always-pressed']
+const REASONS: Reason[] = ['empty-pin', 'other-pin', 'short', 'joined', 'loose', 'missing', 'open', 'no-return', 'wrong-return', 'reversed', 'same-strip', 'skipped', 'wrong-part', 'no-resistor', 'strong', 'weak', 'always-pressed', 'power-short']
 const parts = [{ id: 'x', kind: 'led-yellow' as const, legs: ['a1', 'a2'] }]
 
 test('every stop has one short sentence', () => {

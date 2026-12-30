@@ -8,9 +8,9 @@ export const BUTTONS: { text: string; wants: Action }[] = [
 ]
 export const START: World = { rocket: '', night: false }
 
-/** One entry per button: the action in its onclick, or an empty text. */
+/** One entry per button: the action in its onclick, or an empty text. Two placed actions trade places. */
 export const attach = (wiring: string[], action: string, button: number) =>
-  wiring.map((now, i) => (i === button ? action : now === action ? '' : now))
+  wiring.map((now, i) => (i === button ? action : now === action ? wiring[button] : now))
 
 export const right = (wiring: string[], button: number) => wiring[button] === BUTTONS[button].wants
 

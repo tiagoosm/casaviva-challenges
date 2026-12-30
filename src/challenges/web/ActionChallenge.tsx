@@ -16,7 +16,7 @@ const PARTS = ['button', 'button-2'] as const
 export function ActionChallenge({ onError, say, onProgress, onSolved }: ChallengeProps) {
   const [wiring, setWiring] = useState(['', ''])
   const [world, setWorld] = useState(START)
-  const [presses, setPresses] = useState(0)
+  const [moves, setMoves] = useState(0) // restarts the rocket's animation
 
   const drag = useDrag((action, slot) => {
     if (slot === 'page') return say(DROPPED_ON_PAGE)
@@ -32,7 +32,7 @@ export function ActionChallenge({ onError, say, onProgress, onSolved }: Challeng
     if (!action) return say(`O botão "${text}" ainda não faz nada. Falta uma ação no onclick.`)
     const next = press(world, action)
     setWorld(next)
-    setPresses(presses + 1)
+    if (action !== 'noite') setMoves(moves + 1)
     if (!right(wiring, button)) return onError(`Você apertou "${text}" e ${EFFECTS[action]}.`)
     onProgress((Number(next.rocket === 'subir') + Number(next.night)) / 2)
     if (done(wiring, next)) onSolved()
@@ -52,7 +52,7 @@ export function ActionChallenge({ onError, say, onProgress, onSolved }: Challeng
             <Fragment key={text}>
               <Line part={PARTS[i]}>
                 <Code>{'<button onclick="'}</Code>
-                <Slot drag={drag} id={String(i)} label={`Ação do botão ${text}`} value={wiring[i] && `${wiring[i]}()`} onIdle={() => say('Escolha uma ação das peças e encaixe aqui.')} />
+                <Slot drag={drag} id={String(i)} piece={wiring[i]} label={`Ação do botão ${text}`} value={wiring[i] && `${wiring[i]}()`} onIdle={() => say('Escolha uma ação das peças e encaixe aqui.')} />
                 <Code>{'">'}</Code>
               </Line>
               <Line part={PARTS[i]} indent><Code>{`${text}</button>`}</Code></Line>
@@ -74,12 +74,15 @@ export function ActionChallenge({ onError, say, onProgress, onSolved }: Challeng
         <path d="M0 44c90-14 270-14 360 0v16H0Z" fill="#2f8f5b" />
       </svg>
       <div className="wb-pad" />
-      <div key={presses} data-part="art" className="wb-rocket" data-do={world.rocket || undefined}>
+      <div key={moves} data-part="art" className="wb-rocket" data-do={world.rocket || undefined}>
         <Sticker name="foguete">{world.rocket === 'subir' && <Flame />}</Sticker>
       </div>
       <div className="wb-row">
         {BUTTONS.map(({ text }, i) => (
-          <button key={text} type="button" data-part={PARTS[i]} className="wb-button" onClick={() => push(i)}>{text}</button>
+          <button key={text} type="button" data-part={PARTS[i]} className="wb-button" onClick={(e) => {
+              e.stopPropagation() // the page around it is a place where pieces fall
+              push(i)
+            }}>{text}</button>
         ))}
       </div>
     </Studio>

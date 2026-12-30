@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { ChallengeProps } from '../types'
 import { House, Siren } from './art'
 import { at, Bench, Bit, Drawing, Mute, Socket, Switch, Tray, useLater, usePlugs, useWide, Wire } from './bench'
-import { CIRCUIT, complaint, keyOf, nextTrial, TEST_STAGE, trialsDone, works } from './alarm'
+import { CIRCUIT, complaint, exposingTrial, GOAL_STAGE, keyOf, nextTrial, TEST_STAGE, trialsDone } from './alarm'
 import { run, type Plugs } from './circuit'
 import { play } from './sound'
 
@@ -39,6 +39,8 @@ export function AlarmChallenge({ onError, say, onProgress, onStage, onSolved }: 
   function look(plugged: Plugs, now: typeof sources, before: string[]) {
     cancel()
     if (run(CIRCUIT, plugged, now).last && !run(CIRCUIT, plugs, sources).last) play('siren')
+    const fault = exposingTrial(plugged)
+    onStage(fault ? GOAL_STAGE : TEST_STAGE) // the rule stays on screen until the circuit follows it
     const full = Object.values(plugged).every(Boolean)
     const filled = Object.values(plugged).filter(Boolean).length
     if (!full) {
@@ -47,10 +49,9 @@ export function AlarmChallenge({ onError, say, onProgress, onStage, onSolved }: 
       const open = now.door || now.window || now.armed
       return say(open ? 'O sinal parou no encaixe vazio. Falta uma porta.' : '')
     }
-    onStage(TEST_STAGE)
     const wrong = complaint(plugged, now)
     if (wrong) return onError(wrong)
-    if (!works(plugged)) return say(nextTrial([]) as string)
+    if (fault) return say(fault)
     const all = [...before, keyOf(now)]
     setSeen(all)
     onProgress((2 + trialsDone(all)) / 5)

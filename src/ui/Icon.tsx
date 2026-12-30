@@ -37,12 +37,6 @@ import moon from '@phosphor-icons/core/assets/fill/moon-fill.svg?raw'
 import house from '@phosphor-icons/core/assets/fill/house-fill.svg?raw'
 import car from '@phosphor-icons/core/assets/fill/car-fill.svg?raw'
 import door from '@phosphor-icons/core/assets/fill/door-fill.svg?raw'
-import doorOpen from '@phosphor-icons/core/assets/fill/door-open-fill.svg?raw'
-import arrowUp from '@phosphor-icons/core/assets/fill/arrow-up-fill.svg?raw'
-import arrowRight from '@phosphor-icons/core/assets/fill/arrow-right-fill.svg?raw'
-import arrowLeft from '@phosphor-icons/core/assets/fill/arrow-left-fill.svg?raw'
-import arrowDown from '@phosphor-icons/core/assets/fill/arrow-down-fill.svg?raw'
-import arrowUUpLeft from '@phosphor-icons/core/assets/fill/arrow-u-up-left-fill.svg?raw'
 import arrowClockwise from '@phosphor-icons/core/assets/fill/arrow-clockwise-fill.svg?raw'
 import stop from '@phosphor-icons/core/assets/fill/stop-fill.svg?raw'
 import trash from '@phosphor-icons/core/assets/fill/trash-fill.svg?raw'
@@ -53,7 +47,6 @@ import dog from '@phosphor-icons/core/assets/fill/dog-fill.svg?raw'
 import heart from '@phosphor-icons/core/assets/fill/heart-fill.svg?raw'
 import star from '@phosphor-icons/core/assets/fill/star-fill.svg?raw'
 import rocket from '@phosphor-icons/core/assets/fill/rocket-fill.svg?raw'
-import soccerBall from '@phosphor-icons/core/assets/fill/soccer-ball-fill.svg?raw'
 import guitar from '@phosphor-icons/core/assets/fill/guitar-fill.svg?raw'
 import gameController from '@phosphor-icons/core/assets/fill/game-controller-fill.svg?raw'
 import flower from '@phosphor-icons/core/assets/fill/flower-fill.svg?raw'
@@ -75,12 +68,6 @@ const ICONS = {
   house,
   car,
   door,
-  'door-open': doorOpen,
-  'arrow-up': arrowUp,
-  'arrow-right': arrowRight,
-  'arrow-left': arrowLeft,
-  'arrow-down': arrowDown,
-  'arrow-u-up-left': arrowUUpLeft,
   'arrow-clockwise': arrowClockwise,
   stop,
   trash,
@@ -91,7 +78,6 @@ const ICONS = {
   heart,
   star,
   rocket,
-  'soccer-ball': soccerBall,
   guitar,
   'game-controller': gameController,
   flower,

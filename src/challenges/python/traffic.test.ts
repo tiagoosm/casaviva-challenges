@@ -25,6 +25,9 @@ test('stops at the first line that goes wrong', () => {
   expect(problem(G, Y, X)).toMatch(/amarelo/)
   expect(go(G, X).at(-1)!.robot).toBe('scared')
 })
+test('starting with red is told to begin with green, not blamed for an accident', () => {
+  expect(problem(R, X, G, Y)).toMatch(/Comece com o verde/)
+})
 test('the starting order is wrong', () => {
   expect(runStreet(STREET_LINES).at(-1)!.problem).toBeTruthy()
 })

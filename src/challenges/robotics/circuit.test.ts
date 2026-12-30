@@ -150,6 +150,19 @@ const alarmWrong: Record<string, [Reason, Part[]]> = {
 }
 for (const [name, [why, parts]] of Object.entries(alarmWrong)) test(`alarm fails: ${name}`, () => expect(reason(parts, ALARM)).toBe(why))
 
+test('an LED with both sides on GND stays dark, even when the resistor is in place', () => {
+  const parts = [r220('c1', 'c7'), led('b7', 'b8'), wire('13', 'a1'), wire('GND1', 'a7'), wire('GND2', 'a8')]
+  expect(reason(parts, SAFE)).toBe('skipped')
+})
+test('an LED is only called reversed when turning it would help', () => {
+  const bypass = [r220('d5', 'd11'), wire('13', 'a5'), wire('GND1', 'a11')]
+  expect(reason([...bypass, led('b10', 'b11')], SAFE)).toBe('skipped')
+  expect(reason([wire('13', 'a5'), r220('b5', 'b10'), led('a11', 'a10'), wire('b11', 'GND1')], SAFE)).toBe('reversed')
+})
+test('a power pin wired straight to GND is refused', () => {
+  expect(reason([wire('13', 'a5'), led('b5', 'b6'), wire('a6', 'GND1'), wire('5V', 'GND2')], BARE)).toBe('power-short')
+  expect(reason([wire('13', 'a5'), led('b5', 'b6'), wire('a6', 'GND1'), wire('5V', 'b+1')], BARE)).toBeUndefined()
+})
 test('progress grows as the circuit gets closer, and only a working one is complete', () => {
   const steps = [
     [],

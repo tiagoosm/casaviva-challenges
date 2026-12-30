@@ -37,8 +37,9 @@ export function ButtonChallenge({ onError, say, onProgress, onSolved }: Challeng
     else say(next.open === 3 ? 'O botão apareceu! Agora feche com </button>.' : 'O botão abriu e não fechou: engoliu o resto da página!')
   })
 
+  // A placed tag is also part of its line: with the other tag in hand, it is a place to drop.
   const piece = (id: Piece) => (
-    <button key={id} type="button" {...drag.piece(id)} data-part="button" className="tag wb-chip">{PIECES[id]}</button>
+    <button key={id} type="button" {...(tags[id] !== null && drag.held !== null && drag.held !== id ? drag.target(String(tags[id])) : drag.piece(id))} data-part="button" className="tag wb-chip">{PIECES[id]}</button>
   )
   const waiting = (Object.keys(PIECES) as Piece[]).filter((id) => tags[id] === null)
   const { before, inside, after } = split(tags)

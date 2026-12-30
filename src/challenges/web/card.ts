@@ -36,7 +36,9 @@ const NAMES: Record<Part, string> = {
   label: 'o texto do botão',
   action: 'a ação do botão',
 }
-export const missing = (card: Card) => (Object.keys(NAMES) as Part[]).filter((part) => !card[part].trim())
+/** Spaces and invisible characters do not make a title. */
+export const hasText = (text: string) => /[\p{L}\p{N}\p{P}\p{S}]/u.test(text)
+export const missing = (card: Card) => (Object.keys(NAMES) as Part[]).filter((part) => !hasText(card[part]))
 
 export function missingText(parts: Part[]) {
   const names = parts.map((p) => NAMES[p])
@@ -44,4 +46,4 @@ export function missingText(parts: Part[]) {
   return `Falta escolher ${names.length ? `${names.join(', ')} e ` : ''}${last}.`
 }
 
-export const titleSize = (title: string) => (title.length <= 10 ? 'big' : title.length <= 24 ? 'medium' : 'small')
+export const titleSize = (title: string) => (title.length <= 10 ? 'big' : title.length <= 18 ? 'medium' : 'small')

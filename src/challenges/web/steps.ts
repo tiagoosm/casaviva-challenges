@@ -1,7 +1,7 @@
 import { ActionChallenge } from './ActionChallenge'
 import { ButtonChallenge } from './ButtonChallenge'
 import { CardChallenge } from './CardChallenge'
-import { ColorChallenge } from './ColorChallenge'
+import { ColorChallenge, DAY } from './ColorChallenge'
 import { TitleChallenge } from './TitleChallenge'
 import type { Challenge } from '../types'
 
@@ -20,8 +20,7 @@ export const web: Challenge[] = [
     id: 'web-2',
     title: 'Cor de fundo',
     icon: 'palette',
-    command: 'Deixe o fundo azul-escuro.',
-    hint: 'O fundo fica na linha background. O azul-escuro se chama navy.',
+    ...DAY,
     solved: 'Sessão lotada!',
     explanation: 'background muda o fundo e color muda o texto. Fundo escuro pede texto claro, senão ninguém lê.',
     Component: ColorChallenge,

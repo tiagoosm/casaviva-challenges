@@ -41,7 +41,7 @@ export const python: Challenge[] = [
     icon: 'traffic-signal',
     solved: 'Travessia segura!',
     title: 'Troca de cores',
-    command: 'Conserte o semáforo para o robô atravessar sem susto.',
+    command: 'Comece com o verde e faça o robô atravessar sem susto.',
     hint: 'Primeiro os carros passam, depois recebem o aviso, depois param. Só então o robô vai.',
     explanation: 'Verde, amarelo, vermelho: o amarelo dá tempo de frear. Em um programa, a ordem evita acidentes.',
     Component: TrafficChallenge,

@@ -3,7 +3,7 @@ import { useDrag } from '../../drag/useDrag'
 import type { ChallengeProps } from '../types'
 import { Sticker } from './stickers'
 import { Code, DROPPED_ON_PAGE, Line, Slot, Studio, Tray } from './Studio'
-import { fits, GOAL, place, START, takeOut, tray } from './title'
+import { fits, GOAL, place, START, tray } from './title'
 
 export function TitleChallenge({ onError, say, onProgress, onSolved }: ChallengeProps) {
   const [title, setTitle] = useState(START)
@@ -19,11 +19,6 @@ export function TitleChallenge({ onError, say, onProgress, onSolved }: Challenge
     if (GOAL[Number(slot)] !== word) return onError(`O título ficou "${next.words.join(' ')}". O desenho mostra outra coisa.`)
     if (fits(next) === 2 && next.words[1] !== GOAL[1]) say('Quase! Agora confira a palavrinha do meio.')
   })
-
-  function putBack() {
-    if (!loose) return say('Esta linha fica fora do título.')
-    setTitle(takeOut(title))
-  }
 
   return (
     <Studio
@@ -41,7 +36,7 @@ export function TitleChallenge({ onError, say, onProgress, onSolved }: Challenge
             <Code>{'</h1>'}</Code>
           </Line>
           <Line part="text">
-            <Slot drag={drag} id="loose" label="Linha fora do título" value={loose ?? ''} onIdle={putBack} />
+            <Slot drag={drag} id="loose" piece={loose ?? undefined} label="Linha fora do título" value={loose ?? ''} onIdle={() => say('Esta linha fica fora do título.')} />
           </Line>
           <Line part="art"><Code>{'<img src="foto.png">'}</Code></Line>
         </>

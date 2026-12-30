@@ -69,11 +69,22 @@ export const Line = ({ part, indent, children }: { part?: PartName; indent?: boo
   <div className="wb-line" data-part={part} data-indent={indent || undefined}>{children}</div>
 )
 
-type SlotProps = { drag: Drag; id: string; label: string; value: string; onIdle(): void; children?: ReactNode }
+type SlotProps = {
+  drag: Drag
+  id: string
+  /** The block sitting here, when it can be picked up again. */
+  piece?: string
+   label: string
+  value: string
+  onIdle(): void
+  children?: ReactNode
+}
 
 /** A place in the code where a block fits. Pressed with nothing in hand, it calls `onIdle`. */
-export function Slot({ drag, id, label, value, onIdle, children }: SlotProps) {
+export function Slot({ drag, id, piece, label, value, onIdle, children }: SlotProps) {
   const target = drag.target(id)
+  // With another block in hand this is only a place to drop it.
+  const taken = piece && (drag.held === null || drag.held === piece)
   return (
     <button
       type="button"
@@ -82,6 +93,7 @@ export function Slot({ drag, id, label, value, onIdle, children }: SlotProps) {
         if (!drag.held) onIdle()
         target.onClick()
       }}
+      {...(taken ? drag.piece(piece) : {})}
       className="wb-slot"
       data-empty={!value || undefined}
       aria-label={`${label}: ${value || 'vazio'}`}
