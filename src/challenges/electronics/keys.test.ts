@@ -4,7 +4,8 @@ import { react, START } from './keys'
 const turn = (steps: string[]) => steps.reduce((s, now) => react(s.seen, now), START)
 
 test('one key stops halfway, and opening once is not the end', () => {
-  expect(turn(['10'])).toMatchObject({ solved: false, wrong: true })
+  expect(turn(['10'])).toMatchObject({ solved: false, wrong: false })
+  expect(turn(['10', '00', '10']).wrong).toBe(true) // the same try again counts, for the hint
   expect(turn(['10', '11'])).toMatchObject({ solved: false, wrong: false, stage: 'B' })
   expect(turn(['01', '11'])).toMatchObject({ solved: false, stage: 'A' })
 })

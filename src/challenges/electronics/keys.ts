@@ -28,5 +28,5 @@ export function react(before: Turned[], now: Turned): Reaction {
   if (seen.includes('11')) {
     return { seen, text: 'Também não abre: o ferrolho parou no meio. Ligue as duas de novo.', wrong: false, solved: false }
   }
-  return { seen, text: `Só com a chave ${NAMES[now]}, o ferrolho parou no meio.`, wrong: true, solved: false }
+  return { seen, text: `Só com a chave ${NAMES[now]}, o ferrolho parou no meio.`, wrong: before.includes(now), solved: false }
 }

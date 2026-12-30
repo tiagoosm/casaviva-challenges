@@ -1,0 +1,71 @@
+.rb-room { position: relative; display: flex; flex: 1; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; }
+.rb-bench {
+  position: relative; flex: 1 1 0; min-height: 230px; overflow: hidden; border-radius: 20px;
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.rb-bench[data-held] { cursor: crosshair; }
+.rb-bench:focus-visible { outline-offset: -4px; }
+.rb-bench > svg { position: absolute; inset: 0; pointer-events: none; }
+
+/* ---- parts tray and tools ---- */
+.rb-shelf { display: flex; align-items: stretch; gap: 16px; }
+.rb-tray { display: flex; flex: 0 1 auto; gap: 8px; min-width: 0; padding: 8px 8px 12px; border-radius: 22px; background: #28323f; }
+.rb-tray[data-back] { box-shadow: inset 0 0 0 4px #ffc53d; }
+.rb-slot {
+  position: relative; display: flex; flex: 0 1 132px; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; width: 132px; height: 88px;
+  padding: 5px 2px 1px; border-radius: 16px; background: #3a485a; box-shadow: 0 5px 0 #1a222d; color: #fff;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; transition: transform 100ms, box-shadow 100ms, background-color 150ms;
+}
+.rb-slot * { pointer-events: none; }
+.rb-slot-art { display: flex; flex: 1; align-items: center; justify-content: center; width: 100%; min-height: 0; }
+.rb-slot-art svg { width: 100%; height: 100%; max-height: 60px; }
+.rb-slot-name { font-size: 16px; font-weight: 700; line-height: 1.25; }
+.rb-count { position: absolute; top: -5px; right: -3px; display: grid; place-items: center; min-width: 26px; height: 26px; padding-top: 2px; border-radius: 13px; background: #fff; color: #1c2430; font-size: 17px; font-weight: 800; line-height: 1; }
+.rb-slot[data-held] { background: #ffc53d; box-shadow: 0 5px 0 #b87608; color: #1c2430; transform: translateY(-3px); }
+.rb-slot[aria-disabled='true'] { background: #202935; box-shadow: none; color: #a9b6c4; cursor: default; transform: translateY(3px); }
+.rb-slot[aria-disabled='true'] .rb-slot-art { opacity: 0.18; }
+
+.rb-tools { display: flex; margin-left: auto; align-items: center; gap: 10px; }
+.rb-tool { display: grid; flex-shrink: 0; place-items: center; width: 48px; height: 48px; margin-bottom: 5px; border-radius: 16px; background: #3a485a; box-shadow: 0 5px 0 #1a222d; color: #fff; transition: transform 100ms, box-shadow 100ms; }
+.rb-tool svg { width: 26px; height: 26px; }
+.rb-tool:active { transform: translateY(5px); box-shadow: none; }
+.rb-word { width: auto; padding: 3px 16px 0; font-size: 18px; font-weight: 800; }
+
+/* ---- what follows the finger ---- */
+.rb-lens { position: absolute; z-index: 40; width: 136px; height: 136px; overflow: hidden; border: 5px solid #ffc53d; border-radius: 50%; background: #1c2430; pointer-events: none; }
+.rb-lens svg { width: 100%; height: 100%; }
+.rb-ghost { position: fixed; z-index: 50; top: 0; left: 0; width: 76px; margin: -40px 0 0 -38px; pointer-events: none; }
+
+/* ---- the real button, over its drawing ---- */
+.rb-push { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border: 4px solid #ffc53d; border-radius: 50%; animation: rb-call 700ms ease-in-out infinite alternate; }
+@keyframes rb-call { from { transform: scale(0.86); } to { transform: scale(1.08); } }
+
+/* ---- current ---- */
+.rb-trace { stroke-dasharray: 1; animation: rb-trace 850ms linear; }
+@keyframes rb-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.rb-flow { stroke-dasharray: 0.1 16; animation: rb-flow 420ms linear infinite; }
+@keyframes rb-flow { from { stroke-dashoffset: 16.1; } to { stroke-dashoffset: 0; } }
+.rb-stop { animation: rb-stop 260ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes rb-stop { from { opacity: 0; transform: scale(1.9); } }
+.rb-halo { animation: rb-halo 180ms ease-out; }
+@keyframes rb-halo { from { opacity: 0; } }
+.rb-loose { animation: rb-loose 700ms ease-in-out infinite alternate; }
+@keyframes rb-loose { from { opacity: 0.35; } to { opacity: 1; } }
+.rb-buzz { animation: rb-buzz 80ms linear infinite; }
+@keyframes rb-buzz { 25% { transform: translateX(-1.5px); } 75% { transform: translateX(1.5px); } }
+.rb-waves { animation: rb-loose 180ms linear infinite alternate; }
+
+@media (max-width: 767px) {
+  .rb-room { gap: 8px; }
+  /* A fixed height: messages of one or two lines must not move the holes under the finger. */
+  .rb-bench { flex: none; height: clamp(248px, calc(100dvh - 394px), 620px); }
+  .rb-shelf { flex-direction: column; gap: 8px; }
+  .rb-tray { flex: none; gap: 6px; padding: 6px 6px 11px; border-radius: 18px; }
+  .rb-slot { flex: 1 1 0; width: auto; height: 74px; }
+  .rb-slot-name { font-size: 15px; }
+  .rb-tools { gap: 6px; margin-left: 0; }
+  .rb-tool { width: 46px; }
+  .rb-word { width: auto; padding-inline: 11px; font-size: 17px; }
+  .rb-power { flex: 1; min-width: 0; padding-inline: 8px; }
+}
+@media (hover: hover) and (pointer: fine) { .rb-slot:not([aria-disabled='true']):not([data-held]):hover, .rb-tool:hover { background: #47576c; } }
