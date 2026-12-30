@@ -7,8 +7,8 @@ import { KIND_NAMES, kindOf, type Kind } from './files'
 
 const STUBS: { id: string; kind: Kind }[] = [
   { id: 'foto-praia', kind: 'photo' },
-  { id: 'musica-show', kind: 'music' },
-  { id: 'texto-escola', kind: 'text' },
+  { id: 'musica-rap', kind: 'music' },
+  { id: 'texto-aula', kind: 'text' },
   { id: 'video-gol', kind: 'video' },
 ]
 const ENDINGS = ['.mp4', '.jpg', '.pdf', '.mp3']
@@ -44,7 +44,7 @@ export function ExtensionsChallenge({ onError, say, onSolved }: ChallengeProps) 
               <li key={id}>
                 <button type="button" {...drag.target(id)} className="icon h-full w-full py-3!">
                   {ending ? <span key="on" className="wake size-[54px]"><FileArt kind={kind} /></span> : <span className="size-[54px]"><FileArt kind="blank" /></span>}
-                  <span className="mt-1 flex items-center rounded-md bg-ink py-1 pl-2 font-mono text-[15px] text-white">
+                  <span className="mt-1 flex items-center rounded-md bg-ink py-1 pl-2 font-mono text-sm whitespace-nowrap text-white sm:text-lg">
                     {id}
                     <span className={`mx-1 rounded px-1 font-bold ${ending ? 'bg-wire text-ink' : 'border-2 border-dashed border-line text-transparent'}`}>
                       {ending ?? '.???'}
@@ -55,9 +55,9 @@ export function ExtensionsChallenge({ onError, say, onSolved }: ChallengeProps) 
             )
           })}
         </ul>
-        <div className="flex flex-wrap justify-center gap-3 rounded-lg bg-mat-edge p-3">
+        <div className="mx-auto flex justify-center gap-2 rounded-lg bg-mat-edge p-3 sm:gap-4 sm:px-6">
           {ENDINGS.filter((e) => !Object.values(plugged).includes(e)).map((e) => (
-            <button key={e} type="button" {...drag.piece(e)} className="tag">{e}</button>
+            <button key={e} type="button" {...drag.piece(e)} className="tag px-2! sm:px-4! sm:text-xl!">{e}</button>
           ))}
         </div>
       </div>

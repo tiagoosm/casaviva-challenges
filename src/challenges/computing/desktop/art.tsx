@@ -68,7 +68,7 @@ export function FileArt({ kind }: { kind: Kind | 'blank' | 'program' }) {
 
 const FOLDER_MARK: Record<Kind, ReactNode> = {
   photo: <path d="m17 42 7-9 5 6 4-4 7 7Z" />,
-  music: <path d="M24 42a3.5 3 0 1 1-2-2.700V30l14-3v11a3.5 3 0 1 1-2-2.700v-5.500l-10 2Z" />,
+  music: <path d="M24 42a3.5 3 0 1 1-2-2.7V30l14-3v11a3.5 3 0 1 1-2-2.7v-5.5l-10 2Z" />,
   text: <path d="M18 29h20v3H18zm0 6h20v3H18zm0 6h12v3H18z" />,
   video: <path d="m23 27 13 8-13 8Z" />,
 }
@@ -83,7 +83,7 @@ export function FolderArt({ kind, inside = 0 }: { kind?: Kind; inside?: number }
       ))}
       <g className="folder-front">
         <path d="M4 24a3 3 0 0 1 3-3h42a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z" fill="#ffc530" />
-        <path d="M5.5 23.500h45" stroke="#ffe08a" strokeWidth="2" />
+        <path d="M5.5 23.5h45" stroke="#ffe08a" strokeWidth="2" />
         {kind && <g fill="#7c5605">{FOLDER_MARK[kind]}</g>}
       </g>
     </Art>
@@ -119,7 +119,7 @@ export function KeyArt() {
     <Art>
       <path d="M17 26v-8a11 11 0 0 1 22 0v8" fill="none" stroke="#dce5ef" strokeWidth="6" />
       <rect x="9" y="25" width="38" height="27" rx="4" fill="#ffc530" />
-      <path d="M28 34a3.5 3.5 0 0 1 1.8 6.500V46h-3.600v-5.500A3.5 3.5 0 0 1 28 34Z" fill="#14233a" />
+      <path d="M28 34a3.5 3.5 0 0 1 1.8 6.5V46h-3.6v-5.5A3.5 3.5 0 0 1 28 34Z" fill="#14233a" />
     </Art>
   )
 }

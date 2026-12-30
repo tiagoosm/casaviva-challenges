@@ -18,19 +18,28 @@ export function Desktop({ children, tasks, trash, trashFull = false, detail = 3 
       <div className="screen">
         <Wallpaper detail={detail} />
         <div className="workspace">{children}</div>
-        <div className="taskbar">
+        <div className={`taskbar ${tasks || trash ? '' : 'taskbar-slim'}`}>
+          <StartMark />
           {tasks}
           {trash && (
-            <button type="button" {...trash} className="icon ml-auto min-w-24 flex-row! justify-center px-2!">
+            <button type="button" {...trash} className="icon ml-auto flex-row! justify-center px-2!">
               <BinArt full={trashFull} />
               <span>Lixeira</span>
             </button>
           )}
+          {!trash && <span className="ml-auto pr-2 text-sm">{new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</span>}
         </div>
       </div>
     </div>
   )
 }
+
+const StartMark = () => (
+  <svg viewBox="0 0 20 20" className="mx-1 hidden w-5 shrink-0 sm:block" aria-hidden="true">
+    <path d="M10 18V9M5.5 12.500a6 6 0 0 1 0-8.500M14.5 12.500a6 6 0 0 0 0-8.5" fill="none" stroke="#8fd0ee" strokeWidth="2" strokeLinecap="round" />
+    <circle cx="10" cy="8" r="2" fill="#ffc530" />
+  </svg>
+)
 
 export function Window({ title, onClose, className = '', children }: { title: string; onClose?: () => void; className?: string; children: ReactNode }) {
   return (

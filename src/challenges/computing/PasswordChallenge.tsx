@@ -9,7 +9,7 @@ export function PasswordChallenge({ onError, onSolved }: ChallengeProps) {
   const [value, setValue] = useState(START.password)
   return (
     <Desktop>
-      <div className="flex h-full items-start justify-center p-2 sm:p-6">
+      <div className="flex h-full items-start justify-center p-2 sm:p-3">
         <Window title="Trocar senha" className="w-full max-w-2xl">
           <PasswordPanel value={value} onChange={setValue} onTested={(level) => (level === 'centuries' ? onSolved() : onError(weakness(value)))} />
         </Window>

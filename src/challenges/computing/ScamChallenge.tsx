@@ -45,17 +45,17 @@ export function ScamChallenge({ onError, say, onSolved }: ChallengeProps) {
   }
 
   return (
-    <Desktop tasks={<span className="px-2 font-bold">{found.length} de {SIGNS.length} sinais</span>}>
-      <div className="flex h-full items-start justify-center p-2 sm:p-5">
-        <Window title="E-mail" className="w-full max-w-2xl">
-          <div className="grid gap-1 border-b-2 border-line p-2 sm:p-3">
+    <Desktop>
+      <div className="flex h-full items-start justify-center p-2 sm:p-3">
+        <Window title={`E-mail: ${found.length} de ${SIGNS.length} sinais achados`} className="w-full max-w-2xl">
+          <div className="grid gap-1 border-b-2 border-line p-2 sm:px-3">
             <div className="grid grid-cols-[1fr_auto] items-center gap-2">
               {sticker('from', 'font-bold')}
               {sticker('date', 'text-ink-soft')}
             </div>
             {sticker('subject', 'text-xl font-extrabold')}
           </div>
-          <div className="grid gap-1 p-2 sm:p-3">
+          <div className="grid gap-1 p-2 sm:px-3">
             {sticker('hello')}
             {sticker('hurry')}
             {sticker('link', 'text-mat underline')}

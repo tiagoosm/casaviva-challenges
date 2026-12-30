@@ -7,7 +7,7 @@ const SHACKLE: Record<Strength, number> = { instant: 5, days: 11, centuries: 19 
 
 function Padlock({ level, open, shaking }: { level: Strength; open: boolean; shaking: boolean }) {
   return (
-    <svg viewBox="-6 -8 112 128" className={`h-28 sm:h-36 ${open ? 'lock-open' : ''} ${shaking ? 'lock-shake' : ''}`} role="img" aria-label={open ? 'Cadeado aberto' : 'Cadeado fechado'}>
+    <svg viewBox="-6 -8 112 128" className={`h-28 sm:h-32 ${open ? 'lock-open' : ''} ${shaking ? 'lock-shake' : ''}`} role="img" aria-label={open ? 'Cadeado aberto' : 'Cadeado fechado'}>
       <path className="shackle" d="M26 60V36a24 24 0 0 1 48 0v24" fill="none" stroke="#8b9bb0" strokeWidth={SHACKLE[level]} />
       <rect x="8" y="56" width="84" height="60" rx="9" fill="#ffc530" />
       <path d="M8 104h84v3a9 9 0 0 1-9 9H17a9 9 0 0 1-9-9Z" fill="#d79d14" />
@@ -53,7 +53,7 @@ export function PasswordPanel({ value, onChange, onTested }: Props) {
   }
 
   return (
-    <div className="grid gap-3 p-3 sm:grid-cols-[1fr_190px] sm:gap-5 sm:p-5">
+    <div className="grid gap-3 p-3 sm:grid-cols-[1fr_190px] sm:gap-5 sm:p-4">
       <div className="flex min-w-0 flex-col gap-3">
         <div>
           <p id="pw-label" className="mb-1 font-bold">Nova senha</p>
