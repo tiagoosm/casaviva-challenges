@@ -18,7 +18,7 @@ export function ResetGame({ onReset }: { onReset(): void }) {
       </button>
       <dialog ref={dialog} aria-labelledby="reset-title" className="m-auto w-[min(92vw,27rem)] rounded-3xl bg-white p-6 text-ink backdrop:bg-[rgb(16_22_30/0.75)]">
         <h2 id="reset-title" className="text-2xl leading-tight font-extrabold">Apagar tudo e começar do zero?</h2>
-        <p className="mt-2 text-lg leading-snug">Os desafios feitos e o tempo deste aparelho serão apagados.</p>
+        <p className="mt-2 text-lg leading-snug">Os desafios feitos neste aparelho serão apagados.</p>
         <form method="dialog" className="mt-5 flex flex-wrap gap-3">
           <button className="btn" onClick={onReset}>Apagar tudo</button>
           <button ref={keep} className="btn btn-quiet">Continuar jogando</button>

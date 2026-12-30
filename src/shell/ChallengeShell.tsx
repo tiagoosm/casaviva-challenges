@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Challenge } from '../challenges/types'
 import { Icon } from '../ui/Icon'
 import { useScreenTitle } from './useScreenTitle'
@@ -6,10 +6,10 @@ import { useScreenTitle } from './useScreenTitle'
 const HINT_AFTER = 2
 const SKIP_AFTER = 3
 
-type Props = { challenge: Challenge; back: string; next: string; clock: ReactNode; onFinish(): void; onSkip(): void }
+type Props = { challenge: Challenge; back: string; next: string; onFinish(): void; onSkip(): void }
 type Message = { text: string; wrong: boolean; count: number }
 
-export function ChallengeShell({ challenge, back, next, clock, onFinish, onSkip }: Props) {
+export function ChallengeShell({ challenge, back, next, onFinish, onSkip }: Props) {
   const [errors, setErrors] = useState(0)
   const [message, setMessage] = useState<Message>({ text: '', wrong: false, count: 0 })
   const [hint, setHint] = useState(false)
@@ -57,7 +57,6 @@ export function ChallengeShell({ challenge, back, next, clock, onFinish, onSkip 
         <div className="bar" role="progressbar" aria-label="Quanto falta" aria-valuenow={Math.round((solved ? 1 : part) * 100)}>
           <i style={{ transform: `scaleX(${solved ? 1 : Math.max(0.05, part)})` }} />
         </div>
-        {clock}
       </div>
       <h1 ref={title} tabIndex={-1} className="mx-auto w-full max-w-6xl px-4 pt-1 pb-2 text-2xl leading-tight font-extrabold sm:px-8 sm:text-3xl">{stage.command}</h1>
       <p className="turn">Vire o celular em pé para ver tudo.</p>

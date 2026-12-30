@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from 'react'
+import { useSyncExternalStore } from 'react'
 import { CATEGORIES } from './challenges/registry'
 import { Finish } from './finish/Finish'
 import { Home } from './home/Home'
@@ -6,7 +6,6 @@ import { Monitor } from './monitor/Monitor'
 import { doneCount } from './progress/progress'
 import { useProgress } from './progress/useProgress'
 import { ChallengeShell } from './shell/ChallengeShell'
-import { Clock } from './shell/Clock'
 
 // The address after # is the screen, so the phone's back button works, also from file://.
 const watchHash = (notify: () => void) => {
@@ -20,15 +19,9 @@ export function App() {
   const [, categoryId, number] = hash.split('/')
   const category = CATEGORIES.find((c) => c.id === categoryId)
   const challenge = category?.steps[Number(number) - 1]
-  const { start } = game
   const ids = CATEGORIES.flatMap((c) => c.steps.map((s) => s.id))
   const allDone = doneCount(game.progress, ids) === ids.length
 
-  useEffect(() => {
-    if (challenge) start()
-  }, [challenge, start])
-
-  const clock = <Clock progress={game.progress} />
   return (
     <div className="flex min-h-dvh flex-col">
       {category && challenge ? (
@@ -38,7 +31,6 @@ export function App() {
             challenge={challenge}
             back={`#/${category.id}`}
             next={allDone ? '#/fim' : `#/${category.id}`}
-            clock={clock}
             onFinish={() => game.finish(challenge.id)}
             onSkip={() => game.skip(challenge.id)}
           />
@@ -48,7 +40,7 @@ export function App() {
       ) : categoryId === 'monitor' ? (
         <Monitor progress={game.progress} onMark={game.mark} onReset={game.reset} />
       ) : (
-        <Home chosen={category} progress={game.progress} clock={clock} onReset={game.reset} />
+        <Home chosen={category} progress={game.progress} />
       )}
     </div>
   )
