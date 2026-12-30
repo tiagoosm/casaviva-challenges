@@ -9,9 +9,9 @@ const Art = ({ style, box, className, children }: Placed & { box: string; classN
 )
 
 /** `bolt` goes from 0, locked, to 2, free. Only then the door opens. */
-export function Safe({ bolt, open, style }: Placed & { bolt: number; open: boolean }) {
+export function SafeShape({ bolt, open }: { bolt: number; open: boolean }) {
   return (
-    <Art style={style} box="0 0 240 250" className="el-safe">
+    <>
       <path d="M44 226h34v22H44zM162 226h34v22h-34z" fill="#2c4a6b" />
       <rect x="6" y="18" width="228" height="218" rx="26" fill="#2c4a6b" />
       <rect x="6" y="6" width="228" height="218" rx="26" fill="#4c7fb0" />
@@ -37,9 +37,12 @@ export function Safe({ bolt, open, style }: Placed & { bolt: number; open: boole
           </g>
         ))}
       </g>
-    </Art>
+    </>
   )
 }
+export const Safe = ({ bolt, open, style }: Placed & { bolt: number; open: boolean }) => (
+  <Art style={style} box="0 0 240 250" className="el-safe"><SafeShape bolt={bolt} open={open} /></Art>
+)
 
 export const Bell = ({ on, style }: Placed & { on: boolean }) => (
   <Art style={style} box="0 0 180 180" className="el-bell">

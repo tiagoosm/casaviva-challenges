@@ -102,7 +102,7 @@ export const Flame = () => (
     <path d="M88 156h24c2 12-6 16-12 26-6-10-14-14-12-26Z" fill="#ffe04d" />
   </>
 )
-const Rocket = () => (
+export const Rocket = () => (
   <>
     <path d="M66 104c-24 8-32 26-28 54l32-16ZM134 104c24 8 32 26 28 54l-32-16Z" fill="#e8453c" stroke="#e8453c" strokeWidth="6" {...round} />
     <path d="M100 8c40 32 44 90 28 144H72C56 98 60 40 100 8Z" fill="#f4f7fb" />

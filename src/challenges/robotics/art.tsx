@@ -106,7 +106,7 @@ function Legs({ points, x, y, half }: { points: Point[]; x: number; y: number; h
   )
 }
 const PlusMark = ({ x, y }: Point) => (
-  <g><circle cx={x} cy={y} r="6.5" fill="#1c2430" stroke="#fff" strokeWidth="1.2" /><path d={`M${x - 3.4} ${y}h6.8M${x} ${y - 3.4}v6.8`} stroke="#fff" strokeWidth="1.9" /></g>
+  <g className="rb-plus"><circle cx={x} cy={y} r="6.5" fill="#1c2430" stroke="#fff" strokeWidth="1.2" /><path d={`M${x - 3.4} ${y}h6.8M${x} ${y - 3.4}v6.8`} stroke="#fff" strokeWidth="1.9" /></g>
 )
 
 export function Led({ kind, points, glow = 'off' }: { kind: PartKind; points: Point[]; glow?: Glow }) {
