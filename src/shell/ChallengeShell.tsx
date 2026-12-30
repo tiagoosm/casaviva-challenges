@@ -60,6 +60,7 @@ export function ChallengeShell({ challenge, back, clock, onFinish, onSkip }: Pro
         {clock}
       </div>
       <h1 ref={title} tabIndex={-1} className="mx-auto w-full max-w-6xl px-4 pt-1 pb-2 text-2xl leading-tight font-extrabold sm:px-8 sm:text-3xl">{stage.command}</h1>
+      <p className="turn">Vire o celular em pé para ver tudo.</p>
       <div className="mx-auto flex min-h-[430px] w-full max-w-6xl flex-1 px-2 sm:px-8">
         <challenge.Component onError={fail} say={(t) => finished.current || show(t, false)} onProgress={progress} onStage={setStage} onSolved={solve} />
       </div>

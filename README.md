@@ -2,13 +2,13 @@
 
 Hands-on technology challenges for the Inatel cas@viva school activity. The audience is Brazilian 8th graders with no prior knowledge of technology. Each student plays alone, on a computer or a phone, with no login and no personal data collected. Progress stays on the device.
 
-| Category | Subject | Status |
-| --- | --- | --- |
-| 1. Informática | files, extensions, passwords, scams | playable, under review |
-| 2. Eletrônica | logic gates | planned |
-| 3. Robótica | assembling circuits on a simulated Arduino | planned |
-| 4. Python | real Python shown as blocks | planned |
-| 5. Web | code on one side, live page on the other | planned |
+| Category | Subject |
+| --- | --- |
+| 1. Informática | files, extensions, passwords, scams |
+| 2. Eletrônica | logic gates |
+| 3. Robótica | assembling circuits on a simulated Arduino |
+| 4. Python | real Python shown as blocks |
+| 5. Web | code on one side, live page on the other |
 
 ## Technology
 
@@ -42,14 +42,19 @@ src/
   home/                category cards and the trail
   ui/                  icons
   challenges/
-    registry.ts        every category, title, command, hint and explanation
-    computing/         category 1: one component and one rules file per challenge
-      desktop/         the drawn computer: icons, windows, folders, trash
+    registry.ts        the five categories
+    computing/         Informática, with the drawn computer in desktop/
+    electronics/       Eletrônica: gates, wires and the bench
+    robotics/          Robótica: Arduino, breadboard and the circuit checker
+    python/            Python: blocks, the interpreter and the robot
+    web/               Web: code editor, browser window and illustrations
 docs/                  design and plans
 scripts/               offline check for the build
 ```
 
 Fonts: Baloo 2 and Atkinson Hyperlegible Mono (SIL OFL). Icons: Phosphor (MIT).
+
+Each category folder has `steps.ts` (titles, commands, hints and explanations), one component per challenge, and the rules.
 
 Rules are separate from the interface and have tests beside them (`*.test.ts`).
 
