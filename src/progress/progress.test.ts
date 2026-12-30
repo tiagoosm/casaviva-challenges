@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { doneCount, EMPTY, finish, nextStep, parse, secondsLeft, skip } from './progress'
+import { doneCount, EMPTY, finish, mark, nextStep, parse, secondsLeft, skip } from './progress'
 
 const ids = ['a', 'b', 'c']
 
@@ -40,4 +40,10 @@ test('broken, missing or older storage starts clean', () => {
 test('saved progress comes back', () => {
   const saved = { ...finish(EMPTY, 'a'), startedAt: 7 }
   expect(parse(JSON.stringify(saved))).toEqual(saved)
+})
+test('a monitor can complete several challenges at once, or clear them, without touching the rest', () => {
+  const p = mark(skip(finish(EMPTY, 'z'), 'a'), ids, true)
+  expect(doneCount(p, ids)).toBe(3)
+  expect(mark(p, ids, false).results).toEqual({ z: 'done' })
+  expect(mark(p, ids, false).startedAt).toBe(p.startedAt)
 })

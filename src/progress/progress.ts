@@ -9,6 +9,16 @@ export const finish = (p: Progress, id: string): Progress => ({ ...p, results: {
 export const skip = (p: Progress, id: string): Progress =>
   p.results[id] ? p : { ...p, results: { ...p.results, [id]: 'skipped' } }
 
+/** Used by the monitor screen. Clearing also forgets that it was skipped. */
+export function mark(p: Progress, ids: string[], done: boolean): Progress {
+  const results = { ...p.results }
+  for (const id of ids) {
+    if (done) results[id] = 'done'
+    else delete results[id]
+  }
+  return { ...p, results }
+}
+
 export const doneCount = (p: Progress, ids: string[]) => ids.filter((id) => p.results[id] === 'done').length
 
 /** Where the trail points: the first challenge not tried, then the first one skipped, or -1 when all are done. */

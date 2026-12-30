@@ -1,6 +1,9 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { CATEGORIES } from './challenges/registry'
+import { Finish } from './finish/Finish'
 import { Home } from './home/Home'
+import { Monitor } from './monitor/Monitor'
+import { doneCount } from './progress/progress'
 import { useProgress } from './progress/useProgress'
 import { ChallengeShell } from './shell/ChallengeShell'
 import { Clock } from './shell/Clock'
@@ -18,6 +21,8 @@ export function App() {
   const category = CATEGORIES.find((c) => c.id === categoryId)
   const challenge = category?.steps[Number(number) - 1]
   const { start } = game
+  const ids = CATEGORIES.flatMap((c) => c.steps.map((s) => s.id))
+  const allDone = doneCount(game.progress, ids) === ids.length
 
   useEffect(() => {
     if (challenge) start()
@@ -32,11 +37,16 @@ export function App() {
             key={challenge.id}
             challenge={challenge}
             back={`#/${category.id}`}
+            next={allDone ? '#/fim' : `#/${category.id}`}
             clock={clock}
             onFinish={() => game.finish(challenge.id)}
             onSkip={() => game.skip(challenge.id)}
           />
         </div>
+      ) : categoryId === 'fim' ? (
+        <Finish progress={game.progress} />
+      ) : categoryId === 'monitor' ? (
+        <Monitor progress={game.progress} onMark={game.mark} onReset={game.reset} />
       ) : (
         <Home chosen={category} progress={game.progress} clock={clock} onReset={game.reset} />
       )}

@@ -1,27 +1,32 @@
-import { useRef, useSyncExternalStore, type ReactNode } from 'react'
-import logo from '../assets/logo.png'
+import type { ReactNode } from 'react'
 import { CATEGORIES } from '../challenges/registry'
 import type { Category } from '../challenges/types'
 import { doneCount, type Progress } from '../progress/progress'
+import { useSecondsLeft } from '../shell/Clock'
 import { useScreenTitle } from '../shell/useScreenTitle'
 import { Icon } from '../ui/Icon'
+import { ResetGame } from '../ui/ResetGame'
+import { useWide } from '../ui/useWide'
+import { Logo } from './Logo'
 import { Trail } from './Trail'
 
-const wide = matchMedia('(min-width: 1024px)')
-const watchWide = (notify: () => void) => {
-  wide.addEventListener('change', notify)
-  return () => wide.removeEventListener('change', notify)
+/** Quiet while there is time to play, a full button once the time is up. */
+function ResultLink({ progress }: { progress: Progress }) {
+  const over = useSecondsLeft(progress) === 0
+  return (
+    <a href="#/fim" className={over ? 'btn look-0' : 'press flex min-h-11 items-center px-1 font-bold text-mut underline-offset-4 hover:underline'}>
+      Ver resultado
+    </a>
+  )
 }
 
 type Props = { chosen?: Category; progress: Progress; clock: ReactNode; onReset(): void }
 
 /** Large screens show the cards and the trail together. Small ones show the cards, then the trail. */
 export function Home({ chosen, progress, clock, onReset }: Props) {
-  const isWide = useSyncExternalStore(watchWide, () => wide.matches)
-  const dialog = useRef<HTMLDialogElement>(null)
+  const isWide = useWide()
   // With the cards still on screen, choosing one must not pull focus away from it.
   const title = useScreenTitle(isWide ? 'wide' : (chosen?.id ?? 'home'))
-  const keep = useRef<HTMLButtonElement>(null)
   const category = chosen ?? CATEGORIES[0]
   const look = `look-${CATEGORIES.indexOf(category)}`
 
@@ -42,7 +47,7 @@ export function Home({ chosen, progress, clock, onReset }: Props) {
       <section className="flex w-full flex-col px-4 pt-3 pb-2 lg:w-[clamp(340px,33vw,460px)] lg:shrink-0 lg:bg-side lg:px-7 lg:pt-4">
         <h1 ref={isWide || !chosen ? title : undefined} tabIndex={-1} className="sr-only">Desafios do Inatel cas@viva</h1>
         <div className="mb-3 flex items-center justify-between">
-          <img src={logo} alt="Inatel cas@viva" className="h-10 w-auto lg:h-11" />
+          <Logo />
           {!isWide && clock}
         </div>
         <ul className="flex flex-1 flex-col gap-[18px]">
@@ -55,22 +60,12 @@ export function Home({ chosen, progress, clock, onReset }: Props) {
             </li>
           ))}
         </ul>
-        <button type="button" className="press mt-3 min-h-11 self-start px-1 font-bold text-mut underline-offset-4 hover:underline" onClick={() => {
-            dialog.current?.showModal()
-            keep.current?.focus() // never start on the button that erases
-          }}>
-          Começar do zero
-        </button>
+        <div className="mt-3 flex min-h-14 flex-wrap items-center justify-between gap-x-4">
+          <ResetGame onReset={onReset} />
+          <ResultLink progress={progress} />
+        </div>
       </section>
       {isWide && trail}
-      <dialog ref={dialog} aria-labelledby="reset-title" className="m-auto w-[min(92vw,27rem)] rounded-3xl bg-white p-6 text-ink backdrop:bg-[rgb(16_22_30/0.75)]">
-        <h2 id="reset-title" className="text-2xl leading-tight font-extrabold">Apagar tudo e começar do zero?</h2>
-        <p className="mt-2 text-lg leading-snug">Os desafios feitos e o tempo deste aparelho serão apagados.</p>
-        <form method="dialog" className="mt-5 flex flex-wrap gap-3">
-          <button className="btn" onClick={onReset}>Apagar tudo</button>
-          <button ref={keep} className="btn btn-quiet">Continuar jogando</button>
-        </form>
-      </dialog>
     </main>
   )
 }
