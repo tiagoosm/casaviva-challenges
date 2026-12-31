@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import logo from '../assets/logo.png'
+import logo from '../assets/logo-color.png'
 
 const HOLD = 3000
 
@@ -24,7 +24,7 @@ export function Logo() {
       src={logo}
       alt="Inatel cas@viva"
       draggable={false}
-      className="h-10 w-auto select-none lg:h-11"
+      className="h-10 w-auto select-none lg:h-12"
       style={{ WebkitTouchCallout: 'none' }}
       onPointerDown={() => {
         release()

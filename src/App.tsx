@@ -18,7 +18,7 @@ export function App() {
   const game = useProgress()
   const [, categoryId, number] = hash.split('/')
   const category = CATEGORIES.find((c) => c.id === categoryId)
-  const challenge = category?.steps[Number(number) - 1]
+  const challenge = number === '0' ? category?.lab : category?.steps[Number(number) - 1]
   const ids = CATEGORIES.flatMap((c) => c.steps.map((s) => s.id))
   const allDone = doneCount(game.progress, ids) === ids.length
 

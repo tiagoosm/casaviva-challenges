@@ -33,7 +33,7 @@ Tailwind CSS officially supports Chrome 111, Safari 16.4 and Firefox 128 onwards
 
 ## Running the activity
 
-- The game opens on the five category cards and nothing else. There is no time limit. Every challenge is open from the start, in any order.
+- The game opens on the five category cards and nothing else. There is no time limit. Every challenge is open from the start, in any order, and starts with a short explanation.
 - **Monitor screen:** hold the logo on the first screen for 3 seconds, or add `#/monitor` to the end of the address. It marks challenges as done or not done and restarts the game after a confirmation. It is discreet, not secure: there is no password.
 - **Result:** the final screen opens after the 25th challenge. `#/fim` at the end of the address opens it at any moment.
 - **Next student on the same computer:** "Começar do zero", on the monitor screen.
@@ -61,9 +61,9 @@ docs/                  design and plans
 scripts/               offline check for the build
 ```
 
-Fonts: Baloo 2 and Atkinson Hyperlegible Mono (SIL OFL). Icons: Phosphor (MIT).
+Fonts: Baloo 2, Archivo and Atkinson Hyperlegible Mono (SIL OFL). Icons: Phosphor (MIT).
 
-Each category folder has `steps.ts` (titles, commands, hints and explanations), one component per challenge, and the rules.
+Each category folder has `steps.ts` (titles, the text read before playing, commands, hints and explanations), one component per challenge, and the rules.
 
 Rules are separate from the interface and have tests beside them (`*.test.ts`).
 

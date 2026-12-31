@@ -9,33 +9,35 @@ The project brief decides what each challenge teaches. This document only decide
 1. **The object is the interface.** The student moves the thing itself. There are no question boxes.
 2. **The result is the feedback.** Success is the object working: the safe opens, the LED lights. No confetti.
 3. **An error runs until it breaks.** The scene plays up to the failing point, stops there, and one short sentence appears next to that point. No red X, no shaking screen, no scolding.
-4. **Explanation comes last.** One or two sentences, only after the effect was seen.
+4. **Teach first, explain after.** Before playing, a short text gives what the challenge needs: the words, the rules and an example that is not the answer. After solving, one or two sentences say what happened.
 
 ## Visual system
 
-Playful and chunky, in the spirit of learning apps such as Duolingo, on dark blue-grey. Things that can be pressed have a thick edge underneath and sink onto it.
+Playful and chunky, in the spirit of learning apps such as Duolingo, on a flat dark blue with no pattern. Things that can be pressed have a thick edge underneath and sink onto it.
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `ground` | `#1C2430` | page |
-| `panel`, `panel-up` | `#28323F`, `#364252` | cards, pending stops, tracks |
-| `mut` | `#A9B6C4` | secondary text |
+| `ground` | `#0D3468` | page |
+| `panel`, `panel-up` | `#17467F`, `#2A5F9F` | cards, pending stops, tracks |
+| `mut` | `#C3D5EC` | secondary text |
 | `wire` | `#FFC53D` | folders, piece in hand, focus ring |
 
 Each category owns one colour, with a darker one for its edge: Informática `#2F9BF0`, Eletrônica `#F2A71B`, Robótica `#2FBF8A`, Python `#F0654F`, Web `#D873C4`.
 
-- **Logo:** `src/assets/logo.png`, cut from the supplied file. The white background is gone and the orange square is untouched. The blue lettering became white, because the original blue on a dark ground has too little contrast.
-- **Type:** Baloo 2, with Atkinson Hyperlegible Mono for code, file names and passwords, because it keeps `0/O` and `1/l/I` apart. Font files are bundled into the HTML.
+- **Logo:** `src/assets/logo-color.png` on the first screen, in the original colours on a light tag. `src/assets/logo.png` has the lettering in white, for places directly on the dark ground.
+- **Type:** Baloo 2, with wide Archivo for the category names, printed like label tape, and Atkinson Hyperlegible Mono for code, file names and passwords, because it keeps `0/O` and `1/l/I` apart. Font files are bundled into the HTML.
 - **Icons:** Phosphor, filled, bundled as SVG.
 - **Motion:** `transform` and `opacity`. Press 100ms, answer sheet 280ms, `cubic-bezier(0.23, 1, 0.32, 1)`. `prefers-reduced-motion` drops movement.
 
 ## Home
 
-Only the logo and five cards with text: the category name and "3 de 5". Choosing a card opens the trail of that category on its own screen, on every screen size.
+Only the logo and five cards. Each card has a scene drawn with the pieces of its own challenges, the category name and five lights for the finished ones. Choosing a card opens the trail of that category on its own screen, on every screen size, beside one sentence about the category.
 
-The trail is a cable with five stops. Finished stretches light up, and the next challenge has a ring and a label. It suggests an order without locking anything: every ready challenge can be opened.
+The trail is a cable with five stops. Eletrônica has one more at the start, square instead of round: the gates bench, which does not count as a challenge. Finished stretches light up, and the next challenge has a ring and a label. It suggests an order without locking anything: every ready challenge can be opened.
 
 ## Challenge screen
+
+It opens with the explanation on the sheet at the bottom and the scene dimmed behind it. "Começar" releases the scene, and "?" brings the explanation back.
 
 A way out, a bar that fills as the challenge gets done, one command, the scene, and a sheet at the bottom. The sheet turns amber when something goes wrong and green when it is solved, with the explanation and "Continuar".
 
@@ -54,6 +56,8 @@ A way out, a bar that fills as the challenge gets done, one command, the scene, 
 ## Category 2: Eletrônica
 
 *Dropped:* textbook gate symbols and a truth table. *Used:* flat, thick drawings of the E, OU and NÃO shapes on a bench where every wire shows 0 or 1 and lights up with the signal. A red bar marks the gate where the signal stopped.
+
+Before the challenges, the gates bench: switches A and B feed E, OU, NÃO, NAND, NOR, XOR and XNOR at the same time, each with its own LED. The combinations fill in as they are tried, and the rule of each gate appears only after all four. Nothing there can go wrong.
 
 | # | Dropped | Used | When it goes wrong |
 | --- | --- | --- | --- |

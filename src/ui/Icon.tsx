@@ -59,6 +59,8 @@ import minus from '@phosphor-icons/core/assets/fill/minus-fill.svg?raw'
 import eye from '@phosphor-icons/core/assets/fill/eye-fill.svg?raw'
 import drop from '@phosphor-icons/core/assets/fill/drop-fill.svg?raw'
 import x from '@phosphor-icons/core/assets/bold/x-bold.svg?raw'
+import question from '@phosphor-icons/core/assets/bold/question-bold.svg?raw'
+import flask from '@phosphor-icons/core/assets/fill/flask-fill.svg?raw'
 import caretLeft from '@phosphor-icons/core/assets/bold/caret-left-bold.svg?raw'
 
 const ICONS = {
@@ -122,6 +124,8 @@ const ICONS = {
   play,
   'text-align-left': textAlignLeft,
   x,
+  question,
+  flask,
   'caret-left': caretLeft,
 }
 export type IconName = keyof typeof ICONS
