@@ -1,10 +1,16 @@
 import { GATE_NAMES, type Gate } from './circuit'
 
 /** The usual symbols, signal from left to right, legs at y -28 and 28, tip near x 60. */
+const AND = 'M-54 -50H-2A50 50 0 0 1 -2 50H-54Z'
+const OR = 'M-58 -50H-16C20 -50 44 -26 58 0C44 26 20 50 -16 50H-58C-42 18 -42 -18 -58 -50Z'
 const SHAPES: Record<Gate, { d: string; tip: number; back: number; text: [number, number, number] }> = {
-  E: { d: 'M-54 -50H-2A50 50 0 0 1 -2 50H-54Z', tip: 52, back: -56, text: [-6, 23, 66] },
-  OU: { d: 'M-58 -50H-16C20 -50 44 -26 58 0C44 26 20 50 -16 50H-58C-42 18 -42 -18 -58 -50Z', tip: 62, back: -48, text: [2, 16, 46] },
+  E: { d: AND, tip: 52, back: -56, text: [-6, 23, 66] },
+  OU: { d: OR, tip: 62, back: -48, text: [2, 16, 46] },
   NAO: { d: 'M-54 -50L40 0L-54 50Z', tip: 70, back: -56, text: [-23, 10, 30] },
+  NAND: { d: AND, tip: 82, back: -56, text: [-6, 13, 32] },
+  NOR: { d: OR, tip: 88, back: -48, text: [0, 13, 38] },
+  XOR: { d: OR, tip: 62, back: -48, text: [2, 13, 36] },
+  XNOR: { d: OR, tip: 88, back: -48, text: [0, 11, 30] },
 }
 // Pointing down is the same symbol with x and y exchanged, so the upper leg becomes the left one.
 const FLIP = 'matrix(0 1 1 0 0 0)'
@@ -15,6 +21,8 @@ export function GateArt({ gate, down, ghost }: { gate: Gate; down?: boolean; gho
     <g transform={down ? FLIP : undefined}>
       <path d={d} />
       {gate === 'NAO' && <circle cx="56" cy="0" r="9" />}
+      {(gate === 'NAND' || gate === 'NOR' || gate === 'XNOR') && <circle cx={SHAPES[gate].tip - 14} cy="0" r="9" />}
+      {(gate === 'XOR' || gate === 'XNOR') && <path d="M-82 -50C-66 -18 -66 18 -82 50" fill="none" />}
     </g>
   )
   if (ghost) return <g className="el-gate-ghost">{body}</g>

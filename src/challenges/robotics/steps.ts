@@ -7,7 +7,13 @@ export const robotics: Challenge[] = [
     id: 'robotica-1',
     intro: {
       title: 'O caminho da corrente',
-      text: 'LED é uma luzinha. Para acender, a corrente sai de um pino do Arduino, passa por ele e volta pelo GND. A perna maior é o lado +. Na placa branca, os furos da mesma coluna já são ligados por dentro.',
+      text: 'LED é uma luzinha. Ele acende quando a corrente sai do Arduino, passa por ele e volta. O caminho não pode ter falha.',
+      points: [
+        ['Pino 13', 'é de onde a corrente sai'],
+        ['GND', 'é por onde ela volta'],
+        ['LED', 'tem lado certo: a perna comprida é o +'],
+        ['Placa branca', 'os 5 furos de cada coluna já são ligados por dentro'],
+      ],
     },
     title: 'Acenda o LED',
     icon: 'lightning',
@@ -21,7 +27,13 @@ export const robotics: Challenge[] = [
     id: 'robotica-2',
     intro: {
       title: 'Para que serve o resistor',
-      text: 'Corrente demais queima o LED. O resistor é uma peça que segura uma parte dela. As faixas coloridas contam quanto ele segura.',
+      text: 'Corrente demais queima o LED. O resistor segura uma parte dela. Ele fica no caminho, entre o LED e um dos fios.',
+      points: [
+        ['Faixas', 'as cores dizem quanto ele segura. Leia as três na ordem'],
+        ['Segura pouco', 'o LED queima'],
+        ['Segura demais', 'o LED quase não acende'],
+        ['Lados', 'o resistor funciona dos dois lados'],
+      ],
     },
     title: 'Proteja o LED',
     icon: 'shield',
@@ -35,7 +47,12 @@ export const robotics: Challenge[] = [
     id: 'robotica-3',
     intro: {
       title: 'Como achar um defeito',
-      text: 'A corrente precisa de um caminho completo: sai do pino, passa pelas peças e volta pelo GND. Se o caminho tem uma falha, nada acende. Aperte Ligar e veja onde ela para.',
+      text: 'Quando um circuito não funciona, siga a corrente desde o pino. O defeito está onde ela para.',
+      points: [
+        ['Ligar', 'mostra até onde a corrente chega'],
+        ['Fio', 'a ponta dele precisa cair na mesma coluna da peça'],
+        ['LED', 'só acende em um sentido, com o + do lado do pino'],
+      ],
     },
     title: 'Ache o erro',
     icon: 'wrench',
@@ -49,7 +66,13 @@ export const robotics: Challenge[] = [
     id: 'robotica-4',
     intro: {
       title: 'Um pino para cada luz',
-      text: 'O Arduino liga e desliga cada pino separado. Com uma luz em cada pino, elas acendem uma de cada vez, como na rua. Cada LED precisa do seu resistor.',
+      text: 'O Arduino liga cada pino na sua vez. Com um LED em cada pino, você faz um semáforo.',
+      points: [
+        ['Pinos', 'vermelho no 10, amarelo no 11, verde no 12'],
+        ['Resistor', 'cada LED precisa do seu'],
+        ['Linha azul', 'é toda ligada por dentro. Leve a volta dos três LEDs até ela'],
+        ['GND', 'um fio só liga a linha azul nele'],
+      ],
     },
     title: 'Semáforo',
     icon: 'traffic-signal',
@@ -63,7 +86,13 @@ export const robotics: Challenge[] = [
     id: 'robotica-5',
     intro: {
       title: 'O Arduino também escuta',
-      text: 'Um pino pode mandar energia ou receber um sinal, como o de um botão apertado. O buzzer é a peça que apita. Quando o botão avisa, o Arduino liga as outras peças.',
+      text: 'Um pino pode mandar energia ou receber um aviso. Aqui o botão avisa, e o Arduino liga o alarme.',
+      points: [
+        ['Botão', 'apertado, junta os dois lados. Ponha um fio em cada lado'],
+        ['Pino 2', 'recebe o aviso do botão'],
+        ['Buzzer', 'é a peça que apita, no pino 8. Ele tem lado +'],
+        ['LED', 'no pino 13, com o resistor junto'],
+      ],
     },
     title: 'Alarme de botão',
     icon: 'bell',

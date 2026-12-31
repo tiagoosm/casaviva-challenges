@@ -9,10 +9,10 @@ test('five categories with five challenges each, and no repeated id', () => {
 test('every category and challenge is explained before playing, in few words', () => {
   for (const c of CATEGORIES) {
     expect(c.about.length, c.id).toBeLessThan(100)
-    for (const { id, intro } of c.steps) {
-      expect(intro.title.length, id).toBeGreaterThan(5)
-      expect(intro.text.length, id).toBeGreaterThan(80)
-      expect(intro.text.length, id).toBeLessThan(210)
+    for (const { id, intro } of [...(c.lab ? [c.lab] : []), ...c.steps]) {
+      const words = [intro.text, ...intro.points.flat()].join(' ').split(/\s+/).length
+      expect(intro.points.length, id).toBeGreaterThan(1)
+      expect(words, id).toBeLessThan(85)
     }
   }
 })

@@ -1,17 +1,21 @@
-export type Gate = 'E' | 'OU' | 'NAO'
+export type Gate = 'E' | 'OU' | 'NAO' | 'NAND' | 'NOR' | 'XOR' | 'XNOR'
 /** Two pieces can be the same gate: "E" and "E2". */
-export type Piece = Gate | 'E2'
+export type Piece = 'E' | 'OU' | 'NAO' | 'E2'
 export type Signals = Record<string, boolean>
 /** The piece in each socket. */
 export type Plugs = Record<string, string | null>
 /** Each socket and the wires that arrive at it, in the order the signal travels. */
 export type Circuit = Record<string, string[]>
 
-export const GATE_NAMES: Record<Gate, string> = { E: 'E', OU: 'OU', NAO: 'NÃO' }
+export const GATE_NAMES: Record<Gate, string> = { E: 'E', OU: 'OU', NAO: 'NÃO', NAND: 'NAND', NOR: 'NOR', XOR: 'XOR', XNOR: 'XNOR' }
 export const gateOf = (piece: string | null) => (piece === 'E2' ? 'E' : piece) as Gate | null
 
 /** A leg without a wire counts as 0, and NÃO only has the first leg. */
-export function output(gate: Gate | null, inputs: boolean[]) {
+export function output(gate: Gate | null, inputs: boolean[]): boolean {
+  if (gate === 'NAND') return !output('E', inputs)
+  if (gate === 'NOR') return !output('OU', inputs)
+  if (gate === 'XOR') return inputs[0] !== inputs[1]
+  if (gate === 'XNOR') return inputs[0] === inputs[1]
   if (gate === 'E') return inputs.length > 1 && inputs.every(Boolean)
   if (gate === 'OU') return inputs.some(Boolean)
   return gate === 'NAO' && !inputs[0]

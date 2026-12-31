@@ -1,5 +1,5 @@
 import { computing } from './computing/steps'
-import { electronics } from './electronics/steps'
+import { electronics, gatesLab } from './electronics/steps'
 import { python } from './python/steps'
 import { robotics } from './robotics/steps'
 import type { Category } from './types'
@@ -16,6 +16,7 @@ export const CATEGORIES: Category[] = [
     id: 'eletronica',
     title: 'Eletrônica',
     about: 'Descubra como um aparelho toma decisões só com fios ligados e desligados.',
+    lab: gatesLab,
     steps: electronics,
   },
   {

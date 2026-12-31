@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Challenge } from '../challenges/types'
+import type { Challenge, Intro } from '../challenges/types'
 import { Icon } from '../ui/Icon'
 import { useScreenTitle } from './useScreenTitle'
 
@@ -8,6 +8,20 @@ const SKIP_AFTER = 3
 
 type Props = { challenge: Challenge; back: string; next: string; onFinish(): void; onSkip(): void }
 type Message = { text: string; wrong: boolean; count: number }
+
+const Explanation = ({ intro }: { intro: Intro }) => (
+  <>
+    {intro.text}
+    <ul className="points" data-code={intro.code}>
+      {intro.points.map(([key, text, icon]) => (
+        <li key={key}>
+          <strong>{icon && <Icon name={icon} className="w-5" />}{key}</strong>
+          <span>{text}</span>
+        </li>
+      ))}
+    </ul>
+  </>
+)
 
 export function ChallengeShell({ challenge, back, next, onFinish, onSkip }: Props) {
   const [errors, setErrors] = useState(0)
@@ -54,7 +68,7 @@ export function ChallengeShell({ challenge, back, next, onFinish, onSkip }: Prop
   const [mood, heading, text] = solved
     ? ['good', challenge.solved, challenge.explanation]
     : intro
-      ? ['intro', challenge.intro.title, challenge.intro.text]
+      ? ['intro', challenge.intro.title, <Explanation key="intro" intro={challenge.intro} />]
       : hint
         ? ['quiet', 'Dica', stage.hint]
         : [message.wrong ? 'wrong' : 'quiet', message.wrong ? 'Ainda não' : '', message.text]
@@ -90,12 +104,12 @@ export function ChallengeShell({ challenge, back, next, onFinish, onSkip }: Prop
             )}
           </div>
           {/* The live region stays; only what is inside changes, so screen readers read every message. */}
-          <p id="sheet-text" aria-live="polite" className="min-w-0 flex-1 text-lg leading-snug font-medium">
-            <span key={`${mood}${message.count}`} className="sheet-text">
+          <div id="sheet-text" aria-live="polite" className="min-w-0 flex-1 text-lg leading-snug font-medium">
+            <div key={`${mood}${message.count}`} className="sheet-text">
               {heading && <strong className="sheet-title">{heading}</strong>}
               {text}
-            </span>
-          </p>
+            </div>
+          </div>
         </div>
       </div>
     </main>

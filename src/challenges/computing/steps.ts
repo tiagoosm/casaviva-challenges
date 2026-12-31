@@ -10,7 +10,13 @@ export const computing: Challenge[] = [
     id: 'informatica-1',
     intro: {
       title: 'Arquivos e pastas',
-      text: 'Tudo o que você salva no computador é um arquivo: uma foto, uma música, um trabalho da escola. A pasta é como uma gaveta: guarda juntos os arquivos do mesmo tipo.',
+      text: 'Tudo o que você salva no computador é um arquivo. A pasta é como uma gaveta: guarda juntos os arquivos do mesmo tipo. O desenho mostra o tipo.',
+      points: [
+        ['Foto', 'uma paisagem com o sol', 'image'],
+        ['Música', 'notas musicais', 'music-notes'],
+        ['Texto', 'uma folha com linhas', 'file-text'],
+        ['Vídeo', 'um pedaço de filme', 'film-strip'],
+      ],
     },
     icon: 'folder',
     solved: 'Tudo no lugar!',
@@ -24,7 +30,15 @@ export const computing: Challenge[] = [
     id: 'informatica-2',
     intro: {
       title: 'O final do nome',
-      text: 'Todo arquivo termina com um ponto e algumas letras, como .jpg ou .mp3. Esse final se chama extensão. É por ele que o computador sabe com qual programa abrir.',
+      text: 'Todo arquivo termina com um ponto e algumas letras. É por esse final, a extensão, que o computador sabe o que o arquivo é.',
+      code: true,
+      points: [
+        ['.jpg', 'é foto'],
+        ['.mp3', 'é música'],
+        ['.pdf', 'é texto'],
+        ['.mp4', 'é vídeo'],
+        ['.exe', 'é programa: ao abrir, ele mexe no computador'],
+      ],
     },
     icon: 'file-image',
     solved: 'Disfarce descoberto!',
@@ -37,8 +51,14 @@ export const computing: Challenge[] = [
   {
     id: 'informatica-3',
     intro: {
-      title: 'Como descobrem uma senha',
-      text: 'Quem quer roubar uma senha usa um programa que testa uma atrás da outra, bem rápido. Ele começa pelas mais comuns, como 123456. As longas e misturadas demoram muito mais.',
+      title: 'O que é uma senha forte',
+      text: 'É uma senha que ninguém consegue adivinhar. O ladrão usa um programa que testa milhares de palpites, um atrás do outro. Para ele não acertar, a senha precisa ser:',
+      points: [
+        ['Comprida', 'cada letra a mais dá muito mais palpites. Junte duas palavras'],
+        ['Misturada', 'palavras, número e símbolo na mesma senha'],
+        ['Diferente', 'sem 123456, sem "senha", sem seu nome e ano. São os primeiros palpites'],
+        ['Exemplo', '"bola" cai na hora. "tigre82?cinema" aguenta muito tempo'],
+      ],
     },
     icon: 'key',
     solved: 'O cadeado aguentou!',
@@ -52,7 +72,14 @@ export const computing: Challenge[] = [
     id: 'informatica-4',
     intro: {
       title: 'O que é um golpe',
-      text: 'Golpe é uma mensagem feita para enganar você e pegar sua senha ou seu dinheiro. Ela finge que vem de uma empresa ou de um conhecido, mas quase sempre deixa pistas.',
+      text: 'Golpe é uma mensagem feita para enganar você e pegar sua senha ou seu dinheiro. Ela finge ser de alguém de confiança, mas deixa sinais.',
+      points: [
+        ['Quem mandou', 'o endereço é estranho, diferente do nome'],
+        ['Prêmio', 'você ganhou algo que nunca pediu'],
+        ['Pressa', 'dizem que o tempo está acabando'],
+        ['Link', 'querem que você toque sem pensar'],
+        ['Senha', 'empresa de verdade não pede sua senha'],
+      ],
     },
     icon: 'envelope',
     solved: 'Golpe desmontado!',
@@ -66,7 +93,12 @@ export const computing: Challenge[] = [
     id: 'informatica-5',
     intro: {
       title: 'Agora tudo junto',
-      text: 'Este computador tem três problemas: um anexo perigoso, arquivos espalhados e uma senha fraca. Anexo é um arquivo que chega junto com um e-mail. Você escolhe por onde começar.',
+      text: 'Este computador tem três problemas. Você escolhe por onde começar.',
+      points: [
+        ['E-mail', 'um anexo, o arquivo que vem com a mensagem, é perigoso. O que termina em .exe vai para a lixeira'],
+        ['Arquivos', 'cada um vai para a pasta do seu tipo'],
+        ['Senha', 'use duas palavras, número e símbolo, sem nada óbvio'],
+      ],
     },
     icon: 'desktop',
     solved: 'Computador salvo!',

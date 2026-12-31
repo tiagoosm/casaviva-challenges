@@ -12,12 +12,14 @@ export type ChallengeProps = {
   onStage(stage: { command: string; hint: string }): void
   onSolved(): void
 }
+/** Each point is a word or a piece of code, what it means, and maybe a drawing. */
+export type Intro = { title: string; text: string; code?: boolean; points: [key: string, text: string, icon?: IconName][] }
 export type Challenge = {
   id: string
   title: string
   icon: IconName
-  /** What the idea is, read before playing. It must not give the answer away. */
-  intro: { title: string; text: string }
+  /** Read before playing: it teaches what the challenge asks for. */
+  intro: Intro
   command: string
   hint: string
   /** Two or three words shown when it is solved, above the explanation. */
@@ -30,5 +32,7 @@ export type Category = {
   title: string
   /** One sentence about the subject, shown on the category screen. */
   about: string
+  /** A place to try things out before the challenges. It does not count as one of the five. */
+  lab?: Challenge
   steps: Challenge[]
 }
