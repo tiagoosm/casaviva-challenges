@@ -9,6 +9,10 @@ import { WindowsChallenge } from './WindowsChallenge'
 export const electronics: Challenge[] = [
   {
     id: 'eletronica-1',
+    intro: {
+      title: 'Tudo é 0 ou 1',
+      text: 'Dentro do computador, cada fio só pode estar de dois jeitos: ligado ou desligado. Para escrever isso, a gente usa 1 e 0. Aqui, cada interruptor cuida de uma janela.',
+    },
     title: 'Liga e desliga',
     icon: 'toggle-left',
     command: 'Deixe o prédio igual ao desenho.',
@@ -19,6 +23,10 @@ export const electronics: Challenge[] = [
   },
   {
     id: 'eletronica-2',
+    intro: {
+      title: 'O que é uma porta lógica',
+      text: 'É uma peça que recebe sinais e decide se deixa a energia passar. Cada porta lógica tem uma regra. Teste as chaves e descubra a regra desta.',
+    },
     title: 'Duas chaves',
     icon: 'lightbulb',
     command: 'Abra o cofre.',
@@ -29,6 +37,10 @@ export const electronics: Challenge[] = [
   },
   {
     id: 'eletronica-3',
+    intro: {
+      title: 'As portas OU e NÃO',
+      text: 'A porta OU deixa passar quando pelo menos um dos sinais está ligado. A porta NÃO inverte: entra desligado, sai ligado. Escolha a porta certa para cada parte da casa.',
+    },
     title: 'Campainha e luz',
     icon: 'bell',
     command: 'Campainha: qualquer botão toca. Luz: acende no escuro.',
@@ -39,6 +51,10 @@ export const electronics: Challenge[] = [
   },
   {
     id: 'eletronica-4',
+    intro: {
+      title: 'Uma porta depois da outra',
+      text: 'O que sai de uma porta lógica pode entrar em outra. Lembre: a porta E só passa com os dois sinais ligados, e a porta OU passa com um só.',
+    },
     title: 'O alarme',
     icon: 'siren',
     ...GOAL_STAGE,
@@ -48,6 +64,10 @@ export const electronics: Challenge[] = [
   },
   {
     id: 'eletronica-5',
+    intro: {
+      title: 'Três portas, um cofre',
+      text: 'A porta E pede os dois sinais ligados. A OU aceita um só. A NÃO inverte o sinal. Juntando as portas, você escreve a regra que abre o cofre.',
+    },
     title: 'O cofre',
     icon: 'vault',
     command: 'O cofre abre com as duas chaves e sem alarme.',

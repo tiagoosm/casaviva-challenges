@@ -32,6 +32,7 @@ export function Home({ chosen, progress }: { chosen?: Category; progress: Progre
             <h1 ref={title} tabIndex={-1} className="tape">{chosen.title}</h1>
             <Lights category={chosen} progress={progress} />
           </div>
+          <p className="cover-text">{chosen.about}</p>
           <Scene category={chosen.id} />
         </div>
         <div className="flex flex-1 pt-4 pb-3"><Trail category={chosen} progress={progress} narrow={!isWide} /></div>

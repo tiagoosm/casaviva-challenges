@@ -8,6 +8,10 @@ import type { Challenge } from '../types'
 export const python: Challenge[] = [
   {
     id: 'python-1',
+    intro: {
+      title: 'O que é um programa',
+      text: 'Programa é uma lista de ordens que o computador segue, uma linha por vez. Python é uma língua para escrever essas ordens. Aqui, robo.andar() faz o robô andar uma casa.',
+    },
     icon: 'list-numbers',
     solved: 'Na ordem certa!',
     title: 'Coloque em ordem',
@@ -18,6 +22,10 @@ export const python: Challenge[] = [
   },
   {
     id: 'python-2',
+    intro: {
+      title: 'Repetir sem copiar',
+      text: 'Quando a mesma ordem aparece várias vezes, o Python tem um atalho: o for. Ele repete a linha de dentro, e o número entre parênteses diz quantas vezes.',
+    },
     icon: 'repeat',
     solved: 'Um for resolve!',
     title: 'Repita',
@@ -28,6 +36,10 @@ export const python: Challenge[] = [
   },
   {
     id: 'python-3',
+    intro: {
+      title: 'O programa que decide',
+      text: 'Com o if, o programa confere uma coisa antes de agir. Se for verdade, ele faz a linha de dentro. Se não for, ele pula. O sinal == quer dizer "é igual a".',
+    },
     icon: 'door',
     solved: 'Passou nos dois!',
     title: 'Porta fechada',
@@ -38,6 +50,10 @@ export const python: Challenge[] = [
   },
   {
     id: 'python-4',
+    intro: {
+      title: 'Um semáforo em código',
+      text: 'Cada linha deste programa muda a cor do semáforo ou manda o robô atravessar. Os carros obedecem à cor que está acesa. Pense no que acontece na rua a cada linha.',
+    },
     icon: 'traffic-signal',
     solved: 'Travessia segura!',
     title: 'Troca de cores',
@@ -48,6 +64,10 @@ export const python: Challenge[] = [
   },
   {
     id: 'python-5',
+    intro: {
+      title: 'Agora tudo junto',
+      text: 'O for repete, e o if só age quando a resposta é sim. As linhas mais para a direita são as que ficam dentro deles. Este labirinto usa os dois.',
+    },
     icon: 'path',
     solved: 'Livre!',
     title: 'Saia do labirinto',

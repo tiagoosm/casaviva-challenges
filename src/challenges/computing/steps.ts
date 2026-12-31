@@ -8,6 +8,10 @@ import type { Challenge } from '../types'
 export const computing: Challenge[] = [
   {
     id: 'informatica-1',
+    intro: {
+      title: 'Arquivos e pastas',
+      text: 'Tudo o que você salva no computador é um arquivo: uma foto, uma música, um trabalho da escola. A pasta é como uma gaveta: guarda juntos os arquivos do mesmo tipo.',
+    },
     icon: 'folder',
     solved: 'Tudo no lugar!',
     title: 'Cada um na sua pasta',
@@ -18,6 +22,10 @@ export const computing: Challenge[] = [
   },
   {
     id: 'informatica-2',
+    intro: {
+      title: 'O final do nome',
+      text: 'Todo arquivo termina com um ponto e algumas letras, como .jpg ou .mp3. Esse final se chama extensão. É por ele que o computador sabe com qual programa abrir.',
+    },
     icon: 'file-image',
     solved: 'Disfarce descoberto!',
     title: 'O fim do nome',
@@ -28,6 +36,10 @@ export const computing: Challenge[] = [
   },
   {
     id: 'informatica-3',
+    intro: {
+      title: 'Como descobrem uma senha',
+      text: 'Quem quer roubar uma senha usa um programa que testa uma atrás da outra, bem rápido. Ele começa pelas mais comuns, como 123456. As longas e misturadas demoram muito mais.',
+    },
     icon: 'key',
     solved: 'O cadeado aguentou!',
     title: 'Senha forte',
@@ -38,6 +50,10 @@ export const computing: Challenge[] = [
   },
   {
     id: 'informatica-4',
+    intro: {
+      title: 'O que é um golpe',
+      text: 'Golpe é uma mensagem feita para enganar você e pegar sua senha ou seu dinheiro. Ela finge que vem de uma empresa ou de um conhecido, mas quase sempre deixa pistas.',
+    },
     icon: 'envelope',
     solved: 'Golpe desmontado!',
     title: 'Mensagem estranha',
@@ -48,6 +64,10 @@ export const computing: Challenge[] = [
   },
   {
     id: 'informatica-5',
+    intro: {
+      title: 'Agora tudo junto',
+      text: 'Este computador tem três problemas: um anexo perigoso, arquivos espalhados e uma senha fraca. Anexo é um arquivo que chega junto com um e-mail. Você escolhe por onde começar.',
+    },
     icon: 'desktop',
     solved: 'Computador salvo!',
     title: 'Salve o computador',

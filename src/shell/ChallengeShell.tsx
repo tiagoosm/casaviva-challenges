@@ -13,6 +13,8 @@ export function ChallengeShell({ challenge, back, next, onFinish, onSkip }: Prop
   const [errors, setErrors] = useState(0)
   const [message, setMessage] = useState<Message>({ text: '', wrong: false, count: 0 })
   const [hint, setHint] = useState(false)
+  const [intro, setIntro] = useState(true) // the idea comes before the scene can be touched
+  const [started, setStarted] = useState(false)
   const [part, setPart] = useState(0)
   const [solved, setSolved] = useState(false)
   const finished = useRef(false) // two quick correct moves must not finish twice
@@ -23,6 +25,11 @@ export function ChallengeShell({ challenge, back, next, onFinish, onSkip }: Prop
     if (solved) forward.current?.focus({ preventScroll: true })
   }, [solved])
 
+  function start() {
+    setIntro(false)
+    setStarted(true)
+    title.current?.focus({ preventScroll: true })
+  }
   function show(text: string, wrong: boolean) {
     setHint(false)
     setMessage((m) => ({ text, wrong, count: m.count + 1 }))
@@ -46,9 +53,11 @@ export function ChallengeShell({ challenge, back, next, onFinish, onSkip }: Prop
 
   const [mood, heading, text] = solved
     ? ['good', challenge.solved, challenge.explanation]
-    : hint
-      ? ['quiet', 'Dica', stage.hint]
-      : [message.wrong ? 'wrong' : 'quiet', message.wrong ? 'Ainda não' : '', message.text]
+    : intro
+      ? ['intro', challenge.intro.title, challenge.intro.text]
+      : hint
+        ? ['quiet', 'Dica', stage.hint]
+        : [message.wrong ? 'wrong' : 'quiet', message.wrong ? 'Ainda não' : '', message.text]
 
   return (
     <main className="flex flex-1 flex-col">
@@ -57,10 +66,13 @@ export function ChallengeShell({ challenge, back, next, onFinish, onSkip }: Prop
         <div className="bar" role="progressbar" aria-label="Quanto falta" aria-valuenow={Math.round((solved ? 1 : part) * 100)}>
           <i style={{ transform: `scaleX(${solved ? 1 : Math.max(0.05, part)})` }} />
         </div>
+        {!intro && !solved && (
+          <button type="button" aria-label="Ver a explicação" className="press grid size-11 shrink-0 place-items-center text-mut" onClick={() => setIntro(true)}><Icon name="question" className="w-8" /></button>
+        )}
       </div>
-      <h1 ref={title} tabIndex={-1} className="mx-auto w-full max-w-6xl px-4 pt-1 pb-2 text-2xl leading-tight font-extrabold sm:px-8 sm:text-3xl">{stage.command}</h1>
+      <h1 ref={title} tabIndex={-1} data-waiting={intro || undefined} className="mx-auto w-full max-w-6xl px-4 pt-1 pb-2 text-2xl leading-tight font-extrabold sm:px-8 sm:text-3xl">{stage.command}</h1>
       <p className="turn">Vire o celular em pé para ver tudo.</p>
-      <div className="mx-auto flex min-h-[430px] w-full max-w-6xl flex-1 px-2 sm:px-8">
+      <div inert={intro} data-waiting={intro || undefined} className="mx-auto flex min-h-[430px] w-full max-w-6xl flex-1 px-2 sm:px-8">
         <challenge.Component onError={fail} say={(t) => finished.current || show(t, false)} onProgress={progress} onStage={setStage} onSolved={solve} />
       </div>
       <div className="sheet" data-mood={mood}>
@@ -68,6 +80,8 @@ export function ChallengeShell({ challenge, back, next, onFinish, onSkip }: Prop
           <div className="sheet-actions">
             {solved ? (
               <a ref={forward} href={next} aria-describedby="sheet-text" className="btn max-sm:w-full">Continuar</a>
+            ) : intro ? (
+              <button type="button" aria-describedby="sheet-text" className="btn max-sm:w-full" onClick={start}>{started ? 'Voltar ao jogo' : 'Começar'}</button>
             ) : (
               <>
                 {errors >= HINT_AFTER && <button type="button" className="btn" onClick={() => setHint(!hint)}>{hint ? 'Fechar dica' : 'Dica'}</button>}

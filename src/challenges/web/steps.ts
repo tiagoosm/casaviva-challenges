@@ -8,6 +8,10 @@ import type { Challenge } from '../types'
 export const web: Challenge[] = [
   {
     id: 'web-1',
+    intro: {
+      title: 'Do que uma página é feita',
+      text: 'Toda página da internet é escrita em código, e o navegador transforma o código em tela. As marcas entre < e > se chamam tags. O título da página começa em <h1> e termina em </h1>.',
+    },
     title: 'Troque o título',
     icon: 'text-t',
     command: 'Acerte o título pelo desenho.',
@@ -18,6 +22,10 @@ export const web: Challenge[] = [
   },
   {
     id: 'web-2',
+    intro: {
+      title: 'As cores também são código',
+      text: 'Cada cor da página é uma palavra em inglês no código. background é a cor do fundo, e color é a cor do texto. Troque a palavra e a página muda na hora.',
+    },
     title: 'Cor de fundo',
     icon: 'palette',
     ...DAY,
@@ -27,6 +35,10 @@ export const web: Challenge[] = [
   },
   {
     id: 'web-3',
+    intro: {
+      title: 'Uma tag abre, a outra fecha',
+      text: 'Quase toda tag vem em par: a primeira abre, e a que tem a barra fecha. O que fica entre as duas faz parte dela. O botão usa <button> e </button>.',
+    },
     title: 'Falta um botão',
     icon: 'cursor-click',
     command: 'Coloque o botão que falta.',
@@ -37,6 +49,10 @@ export const web: Challenge[] = [
   },
   {
     id: 'web-4',
+    intro: {
+      title: 'O que acontece no clique',
+      text: 'Um botão sozinho só mostra um texto. Para ele fazer alguma coisa, o código precisa de uma ação no onclick, que em inglês quer dizer "ao clicar".',
+    },
     title: 'O botão funciona',
     icon: 'hand-pointing',
     command: 'Faça os botões funcionarem.',
@@ -47,6 +63,10 @@ export const web: Challenge[] = [
   },
   {
     id: 'web-5',
+    intro: {
+      title: 'Agora o código é seu',
+      text: 'Um cartão é uma página pequena, com título, cor, desenho e botão. Cada peça que você escolher muda o código e a página ao mesmo tempo.',
+    },
     title: 'Meu cartão',
     icon: 'identification-card',
     command: 'Monte o seu cartão.',
